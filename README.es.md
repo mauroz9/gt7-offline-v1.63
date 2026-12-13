@@ -4,6 +4,8 @@
 
 Parche para jugar **Gran Turismo 7 versión 1.63 (CUSA24767, Europa)** sin conexión a los servidores, en una PS4 con **GoldHEN**, usando el *Game Patch* integrado de GoldHEN.
 
+**Probado en:** PS4 con firmware **13.52** · GoldHEN **2.4b18.x** · GT7 **1.63** (CUSA24767, Europa).
+
 > Proyecto para jugar **tu propia copia** cuando los servidores no están disponibles. No incluye archivos del juego, no desbloquea contenido de pago (DLC) y no sirve para el modo online.
 
 ## Qué funciona ✅

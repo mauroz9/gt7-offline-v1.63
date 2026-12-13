@@ -3,6 +3,7 @@
   GT7 1.63 Offline (CUSA24767, Europe) - patch for the GoldHEN Game Patch
   Project: https://github.com/mauroz9/gt7-offline-v1.63
   Also requires the dealership lists in /APP_DATA (see docs/INSTALL.md).
+  Tested on PS4 firmware 13.52 with GoldHEN 2.4b18.x.
   Addresses use base 0x400000 (eboot.bin of version 01.63).
 -->
 <Patch>
