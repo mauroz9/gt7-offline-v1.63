@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-subir_tienda.py - Sube por FTP (GoldHEN, puerto 2121) todas las listas de concesionarios a la carpeta de datos de GT7.
+upload_dealer_lists.py - Uploads every dealership list over FTP (GoldHEN, port 2121) to GT7's data folder.
 
-Uso (con GT7 abierto, para que exista su carpeta /mnt/sandbox/CUSA24767_000):
-  python3 subir_tienda.py IP_DE_LA_PS4 tienda_diaria.zip      (o una carpeta con los .json)
+Usage (with GT7 open, so its /mnt/sandbox/CUSA24767_000 folder exists):
+  python3 upload_dealer_lists.py PS4_IP dealer_lists.zip      (or a folder containing the .json files)
 """
 import ftplib, os, sys, zipfile
 
@@ -34,9 +34,9 @@ def main():
     for i, (n, f) in enumerate(lista, 1):
         ftp.storbinary('STOR ' + n, f)
         if i % 100 == 0 or i == len(lista):
-            print('  %d / %d subidos' % (i, len(lista)))
+            print('  %d / %d uploaded' % (i, len(lista)))
     ftp.quit()
-    print('Listo: %d archivos en %s' % (len(lista), DESTINO))
+    print('Done: %d files in %s' % (len(lista), DESTINO))
 
 
 if __name__ == '__main__':

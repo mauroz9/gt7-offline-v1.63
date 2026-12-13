@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-gt7mem.py - Lee (solo lectura) la memoria de Gran Turismo 7 en marcha a traves de ps4debug-NG
-y vuelca la zona de "simbolos" de metodos que el juego rellena al arrancar.
+gt7mem.py - Reads (read-only) the memory of a running Gran Turismo 7 through ps4debug-NG
+and dumps the method "symbol" area the game fills in at boot.
 
-Uso:  python3 gt7mem.py IP_DE_LA_PS4
-Requisitos: GoldHEN activo, ps4debug-NG cargado (puerto 744) y GT7 abierto en el menu principal.
-No escribe nada en la consola.
+Usage:  python3 gt7mem.py PS4_IP
+Requirements: GoldHEN running, ps4debug-NG loaded (port 744) and GT7 open at the main menu.
+Writes nothing to the console.
 """
 import socket, struct, sys, os
 
@@ -15,12 +15,12 @@ CMD_PROC_LIST = 0xBDAA0001
 CMD_PROC_READ = 0xBDAA0002
 CMD_PROC_MAPS = 0xBDAA0004
 
-# Tamano del segmento de codigo del eboot 1.63 (para reconocer la base del modulo)
+# Size of the 1.63 eboot text segment (used to recognise the module base)
 TEXT_SIZE = 0x4AAABF8
-# Zona .bss con los simbolos de metodos (direcciones relativas al modulo, base 0)
+# .bss area holding the method symbols (module-relative addresses, base 0)
 BSS_LO, BSS_HI = 0x5570000, 0x5578000
 
-# Tabla de metodos de GTGameSystem::UserData::MBatchManagerBehavior (simbolo -> nombre)
+# Method table of GTGameSystem::UserData::MBatchManagerBehavior (symbol -> name)
 METODOS = [(89599856, 'ClearBuffer'), (89599936, 'CreateInitialUserData'), (89600032, 'EnterBatch'),
            (89600112, 'Finalize'), (89600192, 'GetBatchDataTypes'), (89600288, 'GetEventStatus'),
            (89600368, 'GetStatusStr'), (89600448, 'Initialize'), (89600544, 'IsBatchEntered'),
@@ -39,7 +39,7 @@ def recv_exact(s, n):
     while len(buf) < n:
         chunk = s.recv(n - len(buf))
         if not chunk:
-            raise ConnectionError('conexion cerrada por la PS4')
+            raise ConnectionError('connection closed by the PS4')
         buf += chunk
     return buf
 
@@ -51,7 +51,7 @@ def send_cmd(s, cmd, body=b''):
 def check_status(s, what):
     st = struct.unpack('<I', recv_exact(s, 4))[0]
     if st != CMD_SUCCESS:
-        raise RuntimeError('%s fallo con estado 0x%08x' % (what, st))
+        raise RuntimeError('%s failed with status 0x%08x' % (what, st))
 
 
 def proc_list(s):
@@ -89,7 +89,7 @@ def proc_read(s, pid, addr, length):
 
 def main():
     if len(sys.argv) < 2:
-        print('Uso: python3 gt7mem.py IP_DE_LA_PS4')
+        print('Usage: python3 gt7mem.py PS4_IP')
         return
     ip = sys.argv[1]
     os.makedirs(SALIDA, exist_ok=True)
@@ -97,10 +97,10 @@ def main():
 
     procs = proc_list(s)
     juego = [p for p in procs if p[0].lower().startswith('eboot')]
-    print('Procesos con eboot:', juego)
+    print('eboot processes:', juego)
     if not juego:
-        print('No encuentro el proceso del juego. Abre Gran Turismo 7 y vuelve a lanzar el script.')
-        print('Procesos vistos:', [p[0] for p in procs])
+        print('Game process not found. Open Gran Turismo 7 and run the script again.')
+        print('Processes seen:', [p[0] for p in procs])
         return
     pid = None
     base = None
@@ -110,23 +110,23 @@ def main():
             f.write('=== pid %d (%s)\n' % (p, nombre_p))
             for st, en, off, prot, name in maps:
                 f.write('%016x %016x %08x prot=%x %s\n' % (st, en, off, prot, name))
-            # el codigo de GT7 mide unos 74,7 MB: el proceso que lo tenga es el juego
+            # GT7's code is about 74.7 MB: the process that has it is the game
             cands = [m for m in maps if (m[1] - m[0]) >= TEXT_SIZE - 0x10000 and (m[1] - m[0]) <= TEXT_SIZE + 0x100000]
-            print('pid %d: %d regiones, candidatos de codigo: %s' % (
+            print('pid %d: %d regions, code candidates: %s' % (
                 p, len(maps), ['0x%x-0x%x prot=%x %s' % (c[0], c[1], c[3], c[4]) for c in cands]))
             if cands and pid is None:
                 pid, base = p, cands[0][0]
     if pid is None:
-        print('No encuentro el segmento de codigo de GT7; revisa ~/tmp/gt7_maps.txt')
+        print('GT7 code segment not found; check ~/tmp/gt7_maps.txt')
         return
-    print('Proceso del juego: pid %d, base del modulo: 0x%x' % (pid, base))
+    print('Game process: pid %d, module base: 0x%x' % (pid, base))
 
     bss = proc_read(s, pid, base + BSS_LO, BSS_HI - BSS_LO)
     with open(os.path.join(SALIDA, 'gt7_bss_dump.bin'), 'wb') as f:
         f.write(bss)
 
     lineas = ['base 0x%x' % base]
-    print('\nSimbolos de MBatchManagerBehavior (contenido en memoria):')
+    print('\nMBatchManagerBehavior symbols (in-memory contents):')
     for sym, nombre in METODOS:
         o = sym - BSS_LO
         raw = bss[o:o + 0x50]
@@ -142,9 +142,9 @@ def main():
         txt = '%-24s %s' % (nombre, ' '.join(rel))
         print(txt)
         lineas.append(txt)
-    with open(os.path.join(SALIDA, 'gt7_simbolos.txt'), 'w') as f:
+    with open(os.path.join(SALIDA, 'gt7_symbols.txt'), 'w') as f:
         f.write('\n'.join(lineas) + '\n')
-    print('\nGuardado en ~/tmp: gt7_maps.txt, gt7_bss_dump.bin, gt7_simbolos.txt')
+    print('\nSaved to ~/tmp: gt7_maps.txt, gt7_bss_dump.bin, gt7_symbols.txt')
     s.close()
 
 

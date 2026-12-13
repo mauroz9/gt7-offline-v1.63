@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-gt7medir.py - Lee (solo lectura) los cronometros del arranque que pone el XML de GoldHEN
+gt7read.py - Reads (read-only) N bytes of GT7 memory at an address and prints them as hex + text.
 
-Uso:  python3 gt7medir.py IP_DE_LA_PS4
-Requisitos: GoldHEN activo, ps4debug-NG cargado (puerto 744) y GT7 abierto en el menu principal.
-No escribe nada en la consola.
+Usage:  python3 gt7read.py PS4_IP ADDRESS [BYTES]   (e.g. 0x66572a0 0x40)
+Requirements: GoldHEN running, ps4debug-NG loaded (port 744) and GT7 open at the main menu.
+Writes nothing to the console.
 """
 import socket, struct, sys, os
 
@@ -14,12 +14,12 @@ CMD_PROC_LIST = 0xBDAA0001
 CMD_PROC_READ = 0xBDAA0002
 CMD_PROC_MAPS = 0xBDAA0004
 
-# Tamano del segmento de codigo del eboot 1.63 (para reconocer la base del modulo)
+# Size of the 1.63 eboot text segment (used to recognise the module base)
 TEXT_SIZE = 0x4AAABF8
-# Zona .bss con los simbolos de metodos (direcciones relativas al modulo, base 0)
+# .bss area holding the method symbols (module-relative addresses, base 0)
 BSS_LO, BSS_HI = 0x5570000, 0x5578000
 
-# Tabla de metodos de GTGameSystem::UserData::MBatchManagerBehavior (simbolo -> nombre)
+# Method table of GTGameSystem::UserData::MBatchManagerBehavior (symbol -> name)
 METODOS = [(89599856, 'ClearBuffer'), (89599936, 'CreateInitialUserData'), (89600032, 'EnterBatch'),
            (89600112, 'Finalize'), (89600192, 'GetBatchDataTypes'), (89600288, 'GetEventStatus'),
            (89600368, 'GetStatusStr'), (89600448, 'Initialize'), (89600544, 'IsBatchEntered'),
@@ -38,7 +38,7 @@ def recv_exact(s, n):
     while len(buf) < n:
         chunk = s.recv(n - len(buf))
         if not chunk:
-            raise ConnectionError('conexion cerrada por la PS4')
+            raise ConnectionError('connection closed by the PS4')
         buf += chunk
     return buf
 
@@ -50,7 +50,7 @@ def send_cmd(s, cmd, body=b''):
 def check_status(s, what):
     st = struct.unpack('<I', recv_exact(s, 4))[0]
     if st != CMD_SUCCESS:
-        raise RuntimeError('%s fallo con estado 0x%08x' % (what, st))
+        raise RuntimeError('%s failed with status 0x%08x' % (what, st))
 
 
 def proc_list(s):
@@ -86,29 +86,30 @@ def proc_read(s, pid, addr, length):
     return recv_exact(s, length)
 
 
-FUNCIONES = [('sceNpGetParentalControlInfoA', 112901984), ('sceNpGetAccountCountryA', 112902000), ('sceNpGetAccountIdA', 112902016), ('sceNpGetOnlineId', 112902032), ('sceNpGetState', 112902048), ('sceNpCheckNpReachability', 112902064), ('sceNpCreateRequest', 112902080), ('sceNpCreateAsyncRequest', 112902096), ('sceNpInGameMessageInitialize', 112902112), ('sceNpPartyInitialize', 112902128), ('sceNpSessionSignalingInitialize', 112901792), ('sceNpWebApiInitialize', 112901808), ('sceNpWebApi2Initialize', 112901824), ('sceNpWebApiCreateContextA', 112901840), ('sceNpTrophyCreateContext', 112901856), ('sceNpTrophyRegisterContext', 112901872)]
-FREC_TSC = 1.6e9   # ciclos por segundo del reloj de la PS4 (aprox.)
-
-
 def main():
-    if len(sys.argv) < 2:
-        print('Uso: python3 gt7medir.py IP')
+    if len(sys.argv) < 3:
+        print('Usage: python3 gt7read.py PS4_IP ADDRESS [BYTES]')
         return
+    addr = int(sys.argv[2], 16)
+    n = int(sys.argv[3], 16) if len(sys.argv) > 3 else 0x40
     s = socket.create_connection((sys.argv[1], 744), timeout=15)
-    pid = base = None
+    pid = None
     for nombre_p, p in [q for q in proc_list(s) if q[0].lower().startswith('eboot')]:
-        for m in proc_maps(s, p):
-            if TEXT_SIZE - 0x10000 <= (m[1] - m[0]) <= TEXT_SIZE + 0x100000:
-                pid, base = p, m[0]
+        if any((m[1] - m[0]) >= TEXT_SIZE - 0x10000 and (m[1] - m[0]) <= TEXT_SIZE + 0x100000 for m in proc_maps(s, p)):
+            pid = p
     if pid is None:
-        print('No encuentro GT7 en marcha.')
+        print('GT7 is not running.')
         return
-    filas = []
-    for nombre, slot in FUNCIONES:
-        t, n = struct.unpack('<QQ', proc_read(s, pid, base + slot - 0x400000, 16))
-        filas.append((t / FREC_TSC, n, nombre))
-    for seg, n, nombre in sorted(filas, reverse=True):
-        print('%-36s llamadas=%-6d tiempo total=%7.2f s' % (nombre, n, seg))
+    datos = proc_read(s, pid, addr, n)
+    lineas = []
+    for o in range(0, len(datos), 16):
+        b = datos[o:o + 16]
+        lineas.append('%012x  %-48s %s' % (addr + o, ' '.join('%02x' % x for x in b),
+                                           ''.join(chr(x) if 32 <= x < 127 else '.' for x in b)))
+    texto = '\n'.join(lineas)
+    print(texto)
+    with open(os.path.join(SALIDA, 'gt7_read_%x.txt' % addr), 'w') as f:
+        f.write(texto + '\n')
     s.close()
 
 

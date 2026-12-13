@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-gt7modo.py - EXPERIMENTO: cambia en memoria el modo del gestor de la partida de GT7 1.63 (ps4debug-NG).
-El cambio solo vive en la memoria del juego: al cerrar GT7 desaparece.
+gt7symbols.py - Reads (read-only) GT7 script symbol names whose addresses are listed in a file.
 
-Uso:  python3 gt7modo.py IP_DE_LA_PS4 MODO
-      (MODO: 0 = sin conexion, 4 = datos locales)
-Requisitos: GoldHEN activo, ps4debug-NG cargado (puerto 744) y GT7 abierto en el menu principal.
-Escribe 4 bytes en la memoria del proceso del juego; no toca ningun archivo.
+Usage:  python3 gt7symbols.py PS4_IP ADDRESS_FILE
+Output: ~/tmp/gt7_symbols.txt
+Requirements: GoldHEN running, ps4debug-NG loaded (port 744) and GT7 open at the main menu.
+Writes nothing to the console.
 """
 import socket, struct, sys, os
 
@@ -16,12 +15,12 @@ CMD_PROC_LIST = 0xBDAA0001
 CMD_PROC_READ = 0xBDAA0002
 CMD_PROC_MAPS = 0xBDAA0004
 
-# Tamano del segmento de codigo del eboot 1.63 (para reconocer la base del modulo)
+# Size of the 1.63 eboot text segment (used to recognise the module base)
 TEXT_SIZE = 0x4AAABF8
-# Zona .bss con los simbolos de metodos (direcciones relativas al modulo, base 0)
+# .bss area holding the method symbols (module-relative addresses, base 0)
 BSS_LO, BSS_HI = 0x5570000, 0x5578000
 
-# Tabla de metodos de GTGameSystem::UserData::MBatchManagerBehavior (simbolo -> nombre)
+# Method table of GTGameSystem::UserData::MBatchManagerBehavior (symbol -> name)
 METODOS = [(89599856, 'ClearBuffer'), (89599936, 'CreateInitialUserData'), (89600032, 'EnterBatch'),
            (89600112, 'Finalize'), (89600192, 'GetBatchDataTypes'), (89600288, 'GetEventStatus'),
            (89600368, 'GetStatusStr'), (89600448, 'Initialize'), (89600544, 'IsBatchEntered'),
@@ -40,7 +39,7 @@ def recv_exact(s, n):
     while len(buf) < n:
         chunk = s.recv(n - len(buf))
         if not chunk:
-            raise ConnectionError('conexion cerrada por la PS4')
+            raise ConnectionError('connection closed by the PS4')
         buf += chunk
     return buf
 
@@ -52,7 +51,7 @@ def send_cmd(s, cmd, body=b''):
 def check_status(s, what):
     st = struct.unpack('<I', recv_exact(s, 4))[0]
     if st != CMD_SUCCESS:
-        raise RuntimeError('%s fallo con estado 0x%08x' % (what, st))
+        raise RuntimeError('%s failed with status 0x%08x' % (what, st))
 
 
 def proc_list(s):
@@ -88,51 +87,36 @@ def proc_read(s, pid, addr, length):
     return recv_exact(s, length)
 
 
-CMD_PROC_WRITE = 0xBDAA0003
-SINGLETON_PTR = 0x6b828a8
-
-
-def proc_write(s, pid, addr, data):
-    send_cmd(s, CMD_PROC_WRITE, struct.pack('<IQI', pid, addr, len(data)))
-    check_status(s, 'PROC_WRITE (preparado)')
-    s.sendall(data)
-    check_status(s, 'PROC_WRITE 0x%x' % addr)
-
-
-def nombre_modo(m):
-    return {0: 'SIN CONEXION', 4: 'DATOS LOCALES'}.get(m, 'SERVIDOR' if m >= 5 else 'intermedio (1-3)' if m > 0 else 'desconocido')
-
-
 def main():
     if len(sys.argv) < 3:
-        print('Uso: python3 gt7modo.py IP_DE_LA_PS4 MODO [CONECTADO 0/1]')
+        print('Usage: python3 gt7symbols.py PS4_IP ADDRESS_FILE')
         return
-    nuevo = int(sys.argv[2])
-    s = socket.create_connection((sys.argv[1], 744), timeout=15)
+    dirs = [int(x, 16) for x in open(os.path.expanduser(sys.argv[2])).read().split()]
+    s = socket.create_connection((sys.argv[1], 744), timeout=30)
     pid = None
     for nombre_p, p in [q for q in proc_list(s) if q[0].lower().startswith('eboot')]:
-        maps = proc_maps(s, p)
-        if any(m[0] == 0x400000 and (m[1] - m[0]) >= TEXT_SIZE - 0x10000 for m in maps):
+        if any((m[1] - m[0]) >= TEXT_SIZE - 0x10000 and (m[1] - m[0]) <= TEXT_SIZE + 0x100000 for m in proc_maps(s, p)):
             pid = p
     if pid is None:
-        print('No encuentro GT7 en marcha.')
+        print('GT7 is not running.')
         return
-    obj = struct.unpack('<Q', proc_read(s, pid, SINGLETON_PTR, 8))[0]
-    raw = proc_read(s, pid, obj, 0x20)
-    # comprobacion de seguridad: el objeto se construye con (100, 16000)
-    if struct.unpack('<QQ', raw[:16]) != (100, 16000):
-        print('El objeto no tiene la forma esperada; no escribo nada.')
-        return
-    antes = struct.unpack('<i', raw[0x14:0x18])[0]
-    print('Modo actual: %d (%s)' % (antes, nombre_modo(antes)))
-    if len(sys.argv) > 3:
-        print('Conectado (+0x11) antes: %d' % raw[0x11])
-        proc_write(s, pid, obj + 0x11, bytes([int(sys.argv[3])]))
-        print('Conectado (+0x11) ahora: %d' % proc_read(s, pid, obj + 0x11, 1)[0])
-    proc_write(s, pid, obj + 0x14, struct.pack('<i', nuevo))
-    despues = struct.unpack('<i', proc_read(s, pid, obj + 0x14, 4))[0]
-    print('Modo ahora:  %d (%s)' % (despues, nombre_modo(despues)))
-    print('Para deshacerlo: python3 gt7modo.py %s %d %d  (o cierra el juego)' % (sys.argv[1], antes, raw[0x11]))
+    ok = 0
+    with open(os.path.join(SALIDA, 'gt7_symbols.txt'), 'w') as f:
+        for a in dirs:
+            try:
+                d = proc_read(s, pid, a + 8, 0x20)
+                tam, cap = struct.unpack_from('<QQ', d, 0x10)
+                if cap == 15 and tam < 16:
+                    nombre = d[:tam]
+                elif tam < 400:
+                    nombre = proc_read(s, pid, struct.unpack_from('<Q', d, 0)[0], tam)
+                else:
+                    nombre = b'?'
+                f.write('%x %s\n' % (a, nombre.decode('latin1')))
+                ok += 1
+            except Exception as e:
+                f.write('%x ?\n' % a)
+    print('Read %d of %d symbols -> ~/tmp/gt7_symbols.txt' % (ok, len(dirs)))
     s.close()
 
 

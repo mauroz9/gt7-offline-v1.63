@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-gt7leer.py - Lee (solo lectura) N bytes de la memoria de GT7 en una direccion y los muestra como hex + texto.
+gt7state.py - Reads (read-only) the mode of GT7 1.63's save-data manager through ps4debug-NG.
 
-Uso:  python3 gt7leer.py IP_DE_LA_PS4 DIRECCION [BYTES]   (ej: 0x66572a0 0x40)
-Requisitos: GoldHEN activo, ps4debug-NG cargado (puerto 744) y GT7 abierto en el menu principal.
-No escribe nada en la consola.
+Usage:  python3 gt7state.py PS4_IP
+Requirements: GoldHEN running, ps4debug-NG loaded (port 744) and GT7 open at the main menu.
+Writes nothing to the console.
 """
 import socket, struct, sys, os
 
@@ -14,12 +14,12 @@ CMD_PROC_LIST = 0xBDAA0001
 CMD_PROC_READ = 0xBDAA0002
 CMD_PROC_MAPS = 0xBDAA0004
 
-# Tamano del segmento de codigo del eboot 1.63 (para reconocer la base del modulo)
+# Size of the 1.63 eboot text segment (used to recognise the module base)
 TEXT_SIZE = 0x4AAABF8
-# Zona .bss con los simbolos de metodos (direcciones relativas al modulo, base 0)
+# .bss area holding the method symbols (module-relative addresses, base 0)
 BSS_LO, BSS_HI = 0x5570000, 0x5578000
 
-# Tabla de metodos de GTGameSystem::UserData::MBatchManagerBehavior (simbolo -> nombre)
+# Method table of GTGameSystem::UserData::MBatchManagerBehavior (symbol -> name)
 METODOS = [(89599856, 'ClearBuffer'), (89599936, 'CreateInitialUserData'), (89600032, 'EnterBatch'),
            (89600112, 'Finalize'), (89600192, 'GetBatchDataTypes'), (89600288, 'GetEventStatus'),
            (89600368, 'GetStatusStr'), (89600448, 'Initialize'), (89600544, 'IsBatchEntered'),
@@ -38,7 +38,7 @@ def recv_exact(s, n):
     while len(buf) < n:
         chunk = s.recv(n - len(buf))
         if not chunk:
-            raise ConnectionError('conexion cerrada por la PS4')
+            raise ConnectionError('connection closed by the PS4')
         buf += chunk
     return buf
 
@@ -50,7 +50,7 @@ def send_cmd(s, cmd, body=b''):
 def check_status(s, what):
     st = struct.unpack('<I', recv_exact(s, 4))[0]
     if st != CMD_SUCCESS:
-        raise RuntimeError('%s fallo con estado 0x%08x' % (what, st))
+        raise RuntimeError('%s failed with status 0x%08x' % (what, st))
 
 
 def proc_list(s):
@@ -86,32 +86,40 @@ def proc_read(s, pid, addr, length):
     return recv_exact(s, length)
 
 
-def main():
-    if len(sys.argv) < 3:
-        print('Uso: python3 gt7leer.py IP DIRECCION [BYTES]')
+SINGLETON_PTR = 0x6b828a8   # address (base 0x400000) where the game stores the pointer to the save-data manager
+
+
+def estado():
+    if len(sys.argv) < 2:
+        print('Usage: python3 gt7state.py PS4_IP')
         return
-    addr = int(sys.argv[2], 16)
-    n = int(sys.argv[3], 16) if len(sys.argv) > 3 else 0x40
     s = socket.create_connection((sys.argv[1], 744), timeout=15)
     pid = None
     for nombre_p, p in [q for q in proc_list(s) if q[0].lower().startswith('eboot')]:
-        if any((m[1] - m[0]) >= TEXT_SIZE - 0x10000 and (m[1] - m[0]) <= TEXT_SIZE + 0x100000 for m in proc_maps(s, p)):
+        maps = proc_maps(s, p)
+        if any(m[0] == 0x400000 and (m[1] - m[0]) >= TEXT_SIZE - 0x10000 for m in maps):
             pid = p
     if pid is None:
-        print('No encuentro GT7 en marcha.')
+        print('GT7 is not running.')
         return
-    datos = proc_read(s, pid, addr, n)
-    lineas = []
-    for o in range(0, len(datos), 16):
-        b = datos[o:o + 16]
-        lineas.append('%012x  %-48s %s' % (addr + o, ' '.join('%02x' % x for x in b),
-                                           ''.join(chr(x) if 32 <= x < 127 else '.' for x in b)))
-    texto = '\n'.join(lineas)
-    print(texto)
-    with open(os.path.join(SALIDA, 'gt7_leer_%x.txt' % addr), 'w') as f:
-        f.write(texto + '\n')
+    obj = struct.unpack('<Q', proc_read(s, pid, SINGLETON_PTR, 8))[0]
+    print('pid %d, save manager at 0x%x' % (pid, obj))
+    if not obj:
+        print('The manager does not exist yet (get the game to the main menu).')
+        return
+    raw = proc_read(s, pid, obj, 0x60)
+    print('+0x10 (byte):  %d' % raw[0x10])
+    print('+0x11 (byte, online?):  %d' % raw[0x11])
+    print('+0x12 (byte):  %d' % raw[0x12])
+    modo = struct.unpack('<i', raw[0x14:0x18])[0]
+    nombres = {0: 'OFFLINE', 4: 'LOCAL DATA'}
+    txt = nombres.get(modo, 'SERVER' if modo >= 5 else 'intermediate (1-3)' if modo > 0 else 'unknown')
+    print('+0x14 (mode):  %d  -> %s' % (modo, txt))
+    with open(os.path.join(SALIDA, 'gt7_state.txt'), 'w') as f:
+        f.write('obj 0x%x\n%s\n' % (obj, raw.hex()))
+    print('Saved to ~/tmp/gt7_state.txt')
     s.close()
 
 
 if __name__ == '__main__':
-    main()
+    estado()

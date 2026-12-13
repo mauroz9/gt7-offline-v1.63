@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
-generar_tienda.py - Genera las listas de concesionarios para GT7 1.63 offline a partir de GT7 Info
-(https://github.com/ddm999/gt7info, rama web-new) y de la tabla codigo -> nombre interno (datos/codigo_label.csv).
+build_dealer_lists.py - Builds the dealership lists for offline GT7 1.63 from GT7 Info
+(https://github.com/ddm999/gt7info, branch web-new) and the code -> internal name table (data/car_codes.csv).
 
-Uso:
+Usage:
   git clone --depth 1 -b web-new https://github.com/ddm999/gt7info.git
-  python3 generar_tienda.py gt7info ../../datos/codigo_label.csv tienda_diaria
-  (opcional) zip -qr tienda_diaria.zip tienda_diaria
+  python3 build_dealer_lists.py gt7info ../../data/car_codes.csv dealer_lists
+  (optional) zip -qrj dealer_lists.zip dealer_lists
 
-Genera:
-  used_car_dealer_AAAAMMDD.json y shop_info_AAAAMMDD.json  para cada dia del ciclo de 1456 dias (208 semanas)
-      que termina en FIN (por defecto 2026-12-10). shop_info lleva Leyendas (del dia) y Brand Central.
-  used_car_dealer_BeforeMB601.json, used_car_dealer_CC_10..CC_19.json   listas fijas por menu del cafe (0-9)
-  used_car_dealer_19700101.json, shop_info.json, legend/brand_central_19700101.json   reservas
+Creates:
+  used_car_dealer_YYYYMMDD.json and shop_info_YYYYMMDD.json  for every day of the 1456-day (208-week) cycle
+      ending at END (default 2026-12-10). shop_info carries Legend Cars (of that day) and Brand Central.
+  used_car_dealer_BeforeMB601.json, used_car_dealer_CC_10..CC_19.json   fixed lists per Cafe menu (0-9)
+  used_car_dealer_19700101.json, shop_info.json, legend/brand_central_19700101.json   fallbacks
 
-IMPORTANTE: el ciclo (inicio y longitud) esta tambien escrito en el parche (cueva 0x4eab060).
-Si cambias FIN o CICLO aqui, hay que regenerar esa cueva (ver docs/TECNICO.md).
+IMPORTANT: the cycle (start and length) is also hard-coded in the patch (cave at 0x4eab060).
+If you change END or CYCLE here, that cave must be regenerated (see docs/TECHNICAL.md).
 """
 import csv, datetime, json, os, sys
 
@@ -72,7 +72,7 @@ def main():
     w('used_car_dealer_BeforeMB601.json', por_menu(0))
     for m in range(10):
         w('used_car_dealer_CC_%d.json' % (10 + m), por_menu(m))
-    print('Ciclo %s .. %s (%d dias). Brand Central: %s. Archivos en %s' % (inicio, FIN, CICLO, bc_csv, out))
+    print('Cycle %s .. %s (%d days). Brand Central: %s. Files in %s' % (inicio, FIN, CICLO, bc_csv, out))
 
 
 if __name__ == '__main__':

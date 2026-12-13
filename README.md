@@ -1,59 +1,61 @@
 # GT7 1.63 Offline (PS4 · GoldHEN)
 
-Parche para jugar **Gran Turismo 7 versión 1.63 (CUSA24767, Europa)** sin conexión a los servidores, en una PS4 con **GoldHEN**, usando el *Game Patch* integrado de GoldHEN.
+*[Leer en español](README.es.md)*
 
-> Proyecto para jugar **tu propia copia** cuando los servidores no están disponibles. No incluye archivos del juego, no desbloquea contenido de pago (DLC) y no sirve para el modo online.
+A patch to play **Gran Turismo 7 version 1.63 (CUSA24767, Europe)** without a connection to the game servers, on a PS4 running **GoldHEN**, using GoldHEN's built-in *Game Patch*.
 
-## Qué funciona ✅
+> This project is for playing **your own copy** when the servers are unavailable. It ships no game files, does not unlock paid content (DLC) and does not work for online play.
 
-| Función | Estado |
+## What works ✅
+
+| Feature | Status |
 |---|---|
-| Arranque sin esperar al inicio de sesión | ✅ |
-| **Arranque rápido** (de ~73 s a ~13 s), sin tocar la red de la PS4 | ✅ |
-| **Guardado y carga de la partida** en local (con el guardado original del juego) | ✅ |
-| Campaña: café, Circuitos del Mundo y créditos | ✅ |
-| **Concesionario de usados**: listas por menú del café (menús 0–9) | ✅ |
-| **Rotación diaria automática y perpetua** (usados y Leyendas, datos reales en un ciclo de 208 semanas) | ✅ |
-| Compra de coches | ✅ |
-| Concesionario de **Leyendas** y **Brand Central** | 🟡 preparado, sin probar (se desbloquean más tarde en la campaña) |
+| Boots without waiting for sign-in | ✅ |
+| **Fast boot** (from ~73 s down to ~13 s), with no changes to the PS4's network settings | ✅ |
+| **Local saving and loading** (using the game's original save system) | ✅ |
+| Campaign: Cafe, World Circuits and credit payouts | ✅ |
+| **Used car dealer**: lists per Cafe menu (menus 0–9) | ✅ |
+| **Automatic, perpetual daily rotation** (used cars and Legend Cars, real data on a 208-week cycle) | ✅ |
+| Buying cars | ✅ |
+| **Legend Cars** and **Brand Central** | 🟡 ready, untested (they unlock later in the campaign) |
 
-Ver la lista completa en [docs/PENDIENTES.md](docs/PENDIENTES.md).
+See the full list in [docs/STATUS.md](docs/STATUS.md).
 
-## Instalación rápida
+## Quick install
 
-1. Copia `patches/CUSA24767.xml` a `/data/GoldHEN/patches/xml/` en la PS4.
-2. Activa el parche «Offline mode 1.63» en GoldHEN.
-3. Sube las listas de concesionarios (`datos/tienda_diaria.zip`) a la carpeta de datos del juego.
+1. Copy `patches/CUSA24767.xml` to `/data/GoldHEN/patches/xml/` on the PS4.
+2. Enable the "Offline mode 1.63" patch in GoldHEN.
+3. Upload the dealership lists (`data/dealer_lists.zip`) to the game's data folder.
 
-Paso a paso, con todos los comandos: **[docs/GUIA_INSTALACION.md](docs/GUIA_INSTALACION.md)**.
+Step by step, with every command: **[docs/INSTALL.md](docs/INSTALL.md)**.
 
-## Estructura
+## Layout
 
 ```
-patches/CUSA24767.xml          parche de GoldHEN (40 líneas, versión 01.63)
-datos/tienda_diaria.zip        2.927 listas de concesionarios (ciclo de 1.456 días + menús del café)
-datos/codigo_label.csv         tabla código de coche -> nombre interno (car_label) de la 1.63
-herramientas/tienda/           generar y subir las listas de concesionarios
-herramientas/diagnostico/      herramientas de ingeniería inversa en caliente (ps4debug): sondas, parches, lecturas
-docs/                          guía, detalles técnicos, pendientes, comparativa con la 1.71
+patches/CUSA24767.xml          GoldHEN patch (40 lines, version 01.63)
+data/dealer_lists.zip          2,927 dealership lists (1,456-day cycle + Cafe menus)
+data/car_codes.csv             car code -> internal name (car_label) table for 1.63
+tools/dealers/                 build and upload the dealership lists
+tools/diagnostics/             live reverse-engineering tools (ps4debug): probes, patches, memory reads
+docs/                          install guide, technical details, status, comparison with 1.71
 ```
 
-## Cómo se hizo
+## How it was made
 
-Todo el trabajo técnico (direcciones, qué hace cada línea del parche y cómo se encontró) está en **[docs/TECNICO.md](docs/TECNICO.md)**, para que cualquiera pueda continuarlo.
+All the technical work (addresses, what each patch line does and how it was found) is in **[docs/TECHNICAL.md](docs/TECHNICAL.md)**, so anyone can pick it up.
 
-## Créditos
+## Credits
 
-- **Parche offline de la 1.71** de la comunidad ([jimnastic89/gt7patcher](https://github.com/jimnastic89/gt7patcher)): sirvió de referencia de qué funciones necesitan parche. Ver [docs/COMPARATIVA_171.md](docs/COMPARATIVA_171.md).
-- **[GT7 Info](https://github.com/ddm999/gt7info)** (ddm999, licencia MIT-0): datos reales de concesionarios usados, Leyendas, Brand Central y menús del café.
-- **[GoldHEN](https://github.com/GoldHEN/GoldHEN)** (SiSTR0) y su Game Patch.
-- **[ps4debug-NG](https://github.com/Pharaoh2k/ps4debug-NG)** (Pharaoh2k): lectura y escritura de memoria en caliente.
-- **[GTAdhocToolchain](https://github.com/Nenkai/GTAdhocToolchain)** (Nenkai): tabla de instrucciones de Adhoc para leer los scripts del juego en memoria.
+- **The community 1.71 offline patch** ([jimnastic89/gt7patcher](https://github.com/jimnastic89/gt7patcher)): used as a reference for which features need patching. See [docs/COMPARISON_1.71.md](docs/COMPARISON_1.71.md).
+- **[GT7 Info](https://github.com/ddm999/gt7info)** (ddm999, MIT-0 license): real data for used cars, Legend Cars, Brand Central and Cafe menus.
+- **[GoldHEN](https://github.com/GoldHEN/GoldHEN)** (SiSTR0) and its Game Patch.
+- **[ps4debug-NG](https://github.com/Pharaoh2k/ps4debug-NG)** (Pharaoh2k): live memory reads and writes.
+- **[GTAdhocToolchain](https://github.com/Nenkai/GTAdhocToolchain)** (Nenkai): the Adhoc instruction table used to read the game scripts in memory.
 
-## Contribuir
+## Contributing
 
-Las aportaciones se hacen con **Pull Requests**; nadie más puede hacer *push* al repositorio. Lee [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions go through **Pull Requests**; nobody else can push to the repository. Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Licencia
+## License
 
-Código y documentación bajo licencia MIT ([LICENSE](LICENSE)). Gran Turismo es una marca de Sony Interactive Entertainment / Polyphony Digital; este proyecto no está afiliado a ellas.
+Code and documentation under the MIT license ([LICENSE](LICENSE)). Gran Turismo is a trademark of Sony Interactive Entertainment / Polyphony Digital; this project is not affiliated with them.

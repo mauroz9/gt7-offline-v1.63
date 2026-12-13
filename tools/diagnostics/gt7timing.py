@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """
-gt7simbolos.py - Lee (solo lectura) los nombres de simbolos de scripts de GT7 cuyas direcciones vienen en un archivo
+gt7timing.py - Reads (read-only) the boot timers installed by a timing cave in the GoldHEN XML.
 
-Uso:  python3 gt7simbolos.py IP_DE_LA_PS4 ARCHIVO_DIRECCIONES
-Resultado: ~/tmp/gt7_simbolos.txt
-Requisitos: GoldHEN activo, ps4debug-NG cargado (puerto 744) y GT7 abierto en el menu principal.
-No escribe nada en la consola.
+Usage:  python3 gt7timing.py PS4_IP
+Requirements: GoldHEN running, ps4debug-NG loaded (port 744) and GT7 open at the main menu.
+Writes nothing to the console.
 """
 import socket, struct, sys, os
 
@@ -15,12 +14,12 @@ CMD_PROC_LIST = 0xBDAA0001
 CMD_PROC_READ = 0xBDAA0002
 CMD_PROC_MAPS = 0xBDAA0004
 
-# Tamano del segmento de codigo del eboot 1.63 (para reconocer la base del modulo)
+# Size of the 1.63 eboot text segment (used to recognise the module base)
 TEXT_SIZE = 0x4AAABF8
-# Zona .bss con los simbolos de metodos (direcciones relativas al modulo, base 0)
+# .bss area holding the method symbols (module-relative addresses, base 0)
 BSS_LO, BSS_HI = 0x5570000, 0x5578000
 
-# Tabla de metodos de GTGameSystem::UserData::MBatchManagerBehavior (simbolo -> nombre)
+# Method table of GTGameSystem::UserData::MBatchManagerBehavior (symbol -> name)
 METODOS = [(89599856, 'ClearBuffer'), (89599936, 'CreateInitialUserData'), (89600032, 'EnterBatch'),
            (89600112, 'Finalize'), (89600192, 'GetBatchDataTypes'), (89600288, 'GetEventStatus'),
            (89600368, 'GetStatusStr'), (89600448, 'Initialize'), (89600544, 'IsBatchEntered'),
@@ -39,7 +38,7 @@ def recv_exact(s, n):
     while len(buf) < n:
         chunk = s.recv(n - len(buf))
         if not chunk:
-            raise ConnectionError('conexion cerrada por la PS4')
+            raise ConnectionError('connection closed by the PS4')
         buf += chunk
     return buf
 
@@ -51,7 +50,7 @@ def send_cmd(s, cmd, body=b''):
 def check_status(s, what):
     st = struct.unpack('<I', recv_exact(s, 4))[0]
     if st != CMD_SUCCESS:
-        raise RuntimeError('%s fallo con estado 0x%08x' % (what, st))
+        raise RuntimeError('%s failed with status 0x%08x' % (what, st))
 
 
 def proc_list(s):
@@ -87,36 +86,29 @@ def proc_read(s, pid, addr, length):
     return recv_exact(s, length)
 
 
+FUNCIONES = [('sceNpGetParentalControlInfoA', 112901984), ('sceNpGetAccountCountryA', 112902000), ('sceNpGetAccountIdA', 112902016), ('sceNpGetOnlineId', 112902032), ('sceNpGetState', 112902048), ('sceNpCheckNpReachability', 112902064), ('sceNpCreateRequest', 112902080), ('sceNpCreateAsyncRequest', 112902096), ('sceNpInGameMessageInitialize', 112902112), ('sceNpPartyInitialize', 112902128), ('sceNpSessionSignalingInitialize', 112901792), ('sceNpWebApiInitialize', 112901808), ('sceNpWebApi2Initialize', 112901824), ('sceNpWebApiCreateContextA', 112901840), ('sceNpTrophyCreateContext', 112901856), ('sceNpTrophyRegisterContext', 112901872)]
+FREC_TSC = 1.6e9   # PS4 clock cycles per second (approx.)
+
+
 def main():
-    if len(sys.argv) < 3:
-        print('Uso: python3 gt7simbolos.py IP ARCHIVO_DE_DIRECCIONES')
+    if len(sys.argv) < 2:
+        print('Usage: python3 gt7timing.py PS4_IP')
         return
-    dirs = [int(x, 16) for x in open(os.path.expanduser(sys.argv[2])).read().split()]
-    s = socket.create_connection((sys.argv[1], 744), timeout=30)
-    pid = None
+    s = socket.create_connection((sys.argv[1], 744), timeout=15)
+    pid = base = None
     for nombre_p, p in [q for q in proc_list(s) if q[0].lower().startswith('eboot')]:
-        if any((m[1] - m[0]) >= TEXT_SIZE - 0x10000 and (m[1] - m[0]) <= TEXT_SIZE + 0x100000 for m in proc_maps(s, p)):
-            pid = p
+        for m in proc_maps(s, p):
+            if TEXT_SIZE - 0x10000 <= (m[1] - m[0]) <= TEXT_SIZE + 0x100000:
+                pid, base = p, m[0]
     if pid is None:
-        print('No encuentro GT7 en marcha.')
+        print('GT7 is not running.')
         return
-    ok = 0
-    with open(os.path.join(SALIDA, 'gt7_simbolos.txt'), 'w') as f:
-        for a in dirs:
-            try:
-                d = proc_read(s, pid, a + 8, 0x20)
-                tam, cap = struct.unpack_from('<QQ', d, 0x10)
-                if cap == 15 and tam < 16:
-                    nombre = d[:tam]
-                elif tam < 400:
-                    nombre = proc_read(s, pid, struct.unpack_from('<Q', d, 0)[0], tam)
-                else:
-                    nombre = b'?'
-                f.write('%x %s\n' % (a, nombre.decode('latin1')))
-                ok += 1
-            except Exception as e:
-                f.write('%x ?\n' % a)
-    print('Leidos %d de %d simbolos -> ~/tmp/gt7_simbolos.txt' % (ok, len(dirs)))
+    filas = []
+    for nombre, slot in FUNCIONES:
+        t, n = struct.unpack('<QQ', proc_read(s, pid, base + slot - 0x400000, 16))
+        filas.append((t / FREC_TSC, n, nombre))
+    for seg, n, nombre in sorted(filas, reverse=True):
+        print('%-36s calls=%-6d total time=%7.2f s' % (nombre, n, seg))
     s.close()
 
 

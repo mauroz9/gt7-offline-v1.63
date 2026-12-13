@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-gt7rango.py - Vuelca (solo lectura) rangos de memoria de GT7 a archivos .bin en ~/tmp/gt7_rangos/
+gt7cars.py - Dumps (read-only) the car table GT7 keeps in memory (code + internal name).
 
-Uso:  python3 gt7rango.py IP_DE_LA_PS4 DIRECCION:BYTES [DIRECCION:BYTES ...]   (en hex)
-Requisitos: GoldHEN activo, ps4debug-NG cargado (puerto 744) y GT7 abierto en el menu principal.
-No escribe nada en la consola.
+Usage:  python3 gt7cars.py PS4_IP
+Output: ~/tmp/gt7_cars.bin
+Requirements: GoldHEN running, ps4debug-NG loaded (port 744) and GT7 open at the main menu.
+Writes nothing to the console.
 """
 import socket, struct, sys, os
 
@@ -14,12 +15,12 @@ CMD_PROC_LIST = 0xBDAA0001
 CMD_PROC_READ = 0xBDAA0002
 CMD_PROC_MAPS = 0xBDAA0004
 
-# Tamano del segmento de codigo del eboot 1.63 (para reconocer la base del modulo)
+# Size of the 1.63 eboot text segment (used to recognise the module base)
 TEXT_SIZE = 0x4AAABF8
-# Zona .bss con los simbolos de metodos (direcciones relativas al modulo, base 0)
+# .bss area holding the method symbols (module-relative addresses, base 0)
 BSS_LO, BSS_HI = 0x5570000, 0x5578000
 
-# Tabla de metodos de GTGameSystem::UserData::MBatchManagerBehavior (simbolo -> nombre)
+# Method table of GTGameSystem::UserData::MBatchManagerBehavior (symbol -> name)
 METODOS = [(89599856, 'ClearBuffer'), (89599936, 'CreateInitialUserData'), (89600032, 'EnterBatch'),
            (89600112, 'Finalize'), (89600192, 'GetBatchDataTypes'), (89600288, 'GetEventStatus'),
            (89600368, 'GetStatusStr'), (89600448, 'Initialize'), (89600544, 'IsBatchEntered'),
@@ -38,7 +39,7 @@ def recv_exact(s, n):
     while len(buf) < n:
         chunk = s.recv(n - len(buf))
         if not chunk:
-            raise ConnectionError('conexion cerrada por la PS4')
+            raise ConnectionError('connection closed by the PS4')
         buf += chunk
     return buf
 
@@ -50,7 +51,7 @@ def send_cmd(s, cmd, body=b''):
 def check_status(s, what):
     st = struct.unpack('<I', recv_exact(s, 4))[0]
     if st != CMD_SUCCESS:
-        raise RuntimeError('%s fallo con estado 0x%08x' % (what, st))
+        raise RuntimeError('%s failed with status 0x%08x' % (what, st))
 
 
 def proc_list(s):
@@ -87,34 +88,32 @@ def proc_read(s, pid, addr, length):
 
 
 def main():
-    if len(sys.argv) < 3:
-        print('Uso: python3 gt7rango.py IP DIRECCION:BYTES [...]')
+    if len(sys.argv) < 2:
+        print('Usage: python3 gt7cars.py PS4_IP')
         return
-    out = os.path.join(SALIDA, 'gt7_rangos')
-    os.makedirs(out, exist_ok=True)
     s = socket.create_connection((sys.argv[1], 744), timeout=30)
-    pid = None
+    pid = base = None
     for nombre_p, p in [q for q in proc_list(s) if q[0].lower().startswith('eboot')]:
-        if any((m[1] - m[0]) >= TEXT_SIZE - 0x10000 and (m[1] - m[0]) <= TEXT_SIZE + 0x100000 for m in proc_maps(s, p)):
-            pid = p
+        for m in proc_maps(s, p):
+            if TEXT_SIZE - 0x10000 <= (m[1] - m[0]) <= TEXT_SIZE + 0x100000:
+                pid, base = p, m[0]
     if pid is None:
-        print('No encuentro GT7 en marcha.')
+        print('GT7 is not running.')
         return
-    for arg in sys.argv[2:]:
-        a, n = [int(x, 16) for x in arg.split(':')]
-        datos = bytearray()
-        p = a
-        while p < a + n:
-            k = min(0x100000, a + n - p)
-            try:
-                datos += proc_read(s, pid, p, k)
-            except RuntimeError:
-                datos += bytes(k)
-            p += k
-        ruta = os.path.join(out, 'r_%x.bin' % a)
-        with open(ruta, 'wb') as f:
-            f.write(datos)
-        print('Guardado %s (%d KB)' % (ruta, len(datos) // 1024))
+    ini, fin = struct.unpack('<QQ', proc_read(s, pid, base + 0x61ac598 - 0x400000, 16))
+    print('Car table: 0x%x - 0x%x (%d entries)' % (ini, fin, (fin - ini) // 0x208))
+    if not (0 < fin - ini < 0x2000000):
+        print('Unexpected size; dumping nothing.')
+        return
+    datos = bytearray()
+    p = ini
+    while p < fin:
+        k = min(0x100000, fin - p)
+        datos += proc_read(s, pid, p, k)
+        p += k
+    with open(os.path.join(SALIDA, 'gt7_cars.bin'), 'wb') as f:
+        f.write(datos)
+    print('Saved ~/tmp/gt7_cars.bin (%d KB)' % (len(datos) // 1024))
     s.close()
 
 

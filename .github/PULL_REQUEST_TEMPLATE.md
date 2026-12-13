@@ -1,10 +1,10 @@
-## Qué cambia
+## What changes
 
-## Por qué (qué fallaba)
+## Why (what was broken)
 
-## Cómo lo he probado
-- [ ] GoldHEN muestra el número correcto de líneas aplicadas
-- [ ] El juego arranca y carga la partida
-- [ ] Probado: <función>
+## How I tested it
+- [ ] GoldHEN shows the correct number of applied lines
+- [ ] The game boots and loads the save
+- [ ] Tested: <feature>
 
-## Direcciones tocadas (con bytes originales)
+## Addresses touched (with original bytes)

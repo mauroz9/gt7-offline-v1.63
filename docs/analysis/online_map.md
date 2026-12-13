@@ -1,10 +1,10 @@
-# GT7 1.63 (CUSA24767) – Mapa de la parte online del ejecutable
+# GT7 1.63 (CUSA24767) – Map of the online side of the executable
 
-Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN). 'Funciones que lo usan' = inicio de función más cercano (heurística: prólogo push rbp; mov rbp,rsp).
+Addresses use base 0x400000 (the same convention as GoldHEN patches). 'Functions using it' = nearest function start (heuristic: push rbp; mov rbp,rsp prologue).
 
-## Conexion/sesion
+## Connection/session
 
-| Texto | Dirección texto | Referencias | Funciones que lo usan |
+| String | String address | References | Functions using it |
 |---|---|---|---|
 | `C:\w\label\pkg-1-tokyo\src\gt7\maintenance\adhoc\include\h_object.h` | 0x41f2fb4 | 4528 | 0xeaaba0, 0xeab1d0, 0xeab4f0, 0xeab590, 0xeabb00, 0xeabbd0 … |
 | `C:\w\label\pkg-1-tokyo\src\gt7\maintenance\adhoc\include\h_array.h` | 0x41f321e | 1463 | 0xf5f780, 0xf71c50, 0xf721f0, 0xf7c0d0, 0xf826a0, 0xf82cc0 … |
@@ -67,9 +67,9 @@ Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN).
 | `C:\w\label\pkg-1-tokyo\src\gt7\maintenance\adhoc\modules\include\adhoc/gtmenu/ML` | 0x3f4cc7f | 46 | 0xfd7f80, 0xfd8b30, 0xfd8c80, 0xfd8d10, 0xfd8da0, 0xfd9010 … |
 | `session_id` | 0x3d8e094 | 45 | 0x5e78c0, 0x1352da0, 0x1f73270, 0x1f73300, 0x28e16b0, 0x2fdbb40 … |
 
-## Autenticacion/PSN
+## Authentication/PSN
 
-| Texto | Dirección texto | Referencias | Funciones que lo usan |
+| String | String address | References | Functions using it |
 |---|---|---|---|
 | `game_ticket` | 0x41f1377 | 49 | 0x138ab40, 0x2fc57e0, 0x2fc5b70, 0x2fc6000, 0x2fc6680, 0x30bc750 … |
 | `C:\w\label\pkg-1-tokyo\src\gt7\maintenance\pdiext\stime\src\token_manager.cxx` | 0x41db99b | 24 | 0x32a5350, 0x32a54e0, 0x32a55d0, 0x32a5710, 0x32a5870, 0x32a58e0 … |
@@ -132,9 +132,9 @@ Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN).
 | `vegas::auth::SignInNotices` | 0x3d99bdf | 1 | 0x673540 |
 | `vegas::auth::SignInResult` | 0x3d9a1c0 | 1 | 0x680570 |
 
-## Servidor GT7 (vegas/grim)
+## GT7 server (vegas/grim)
 
-| Texto | Dirección texto | Referencias | Funciones que lo usan |
+| String | String address | References | Functions using it |
 |---|---|---|---|
 | `vegas::file::GetUploadURLRequest` | 0x3d62b15 | 4 | 0x431440, 0x73dd90, 0xfe06f0, 0x14d8770 |
 | `vegas::ugc::ExposeRequest` | 0x3d6347e | 4 | 0x431440, 0x8d6dc0, 0xfe06f0, 0x14f4d20 |
@@ -197,9 +197,9 @@ Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN).
 | `vegas::collection::GetListRequest` | 0x3d624dc | 2 | 0x431440, 0x6e2370 |
 | `vegas::auth::RuntimeInfo` | 0x3d6253d | 2 | 0x431440, 0xfe06f0 |
 
-## Perfil/guardado
+## Profile/save
 
-| Texto | Dirección texto | Referencias | Funciones que lo usan |
+| String | String address | References | Functions using it |
 |---|---|---|---|
 | `MSessionUserProfile` | 0x3f492f8 | 24 | 0xed60b0, 0xf4f0b0, 0xf4f1e0, 0xf4f460, 0xf4f6e0, 0xf4f960 … |
 | `profile` | 0x41d8789 | 13 | 0x13a5b00, 0x31d70d0, 0x31d7430, 0x31d7620, 0x31d78f0, 0x31da590 … |
@@ -262,9 +262,9 @@ Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN).
 | `std::array<GTGame::UserData::StepProgressType,16>` | 0x3db4df1 | 2 | 0x90c2b0, 0x1539340 |
 | `std::map<std::string,GTGameSystem::Vegas::save::SaveDataBlob>` | 0x3dc6a05 | 2 | 0x961820, 0x155f040 |
 
-## Tienda/concesionarios
+## Shop/dealerships
 
-| Texto | Dirección texto | Referencias | Funciones que lo usan |
+| String | String address | References | Functions using it |
 |---|---|---|---|
 | `delivery_dealer` | 0x41f0df3 | 6 | 0x3871d80, 0x387ba30, 0x3958fc0 |
 | `BrandCentralWishListInventoryData` | 0x416331f | 4 | 0x19e7dc0, 0x19e8210, 0x19e9330, 0x19ead10 |
@@ -327,9 +327,9 @@ Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN).
 | `shop_car_sold` | 0x3d7c80b | 1 | 0x5417d0 |
 | `shop_maintenance_and_service` | 0x3d7c85b | 1 | 0x5433d0 |
 
-## Regalos/recompensas
+## Gifts/rewards
 
-| Texto | Dirección texto | Referencias | Funciones que lo usan |
+| String | String address | References | Functions using it |
 |---|---|---|---|
 | `game_ticket` | 0x41f1377 | 49 | 0x138ab40, 0x2fc57e0, 0x2fc5b70, 0x2fc6000, 0x2fc6680, 0x30bc750 … |
 | `rewards_` | 0x3d74e38 | 13 | 0x4cc7b0, 0x573890, 0x598860, 0x5f7c50, 0x3879630, 0x38798c0 … |
@@ -394,7 +394,7 @@ Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN).
 
 ## Cafe/menus
 
-| Texto | Dirección texto | Referencias | Funciones que lo usan |
+| String | String address | References | Functions using it |
 |---|---|---|---|
 | `conversationgtcafe_` | 0x3f695b6 | 2 | 0x10f6460 |
 | `GTGameSystem::Dashboard::CafeAchievementProgress` | 0x3d6db81 | 1 | 0x490180 |
@@ -443,9 +443,9 @@ Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN).
 | `GWM_RETURN_TO_CAFE` | 0x41f22d9 | 1 | 0x3bab830 |
 | `N12GTGameSystem12PlayerStatus26QuestMenuBookCompleteEventE` | 0x4677c28 | 1 | 0x3b56e60 |
 
-## Eventos/carreras
+## Events/races
 
-| Texto | Dirección texto | Referencias | Funciones que lo usan |
+| String | String address | References | Functions using it |
 |---|---|---|---|
 | `Championship` | 0x3e43daa | 16 | 0x13e13d0, 0x2ff67b0, 0x2ff9f50, 0x30088f0, 0x300ad90, 0x30100e0 … |
 | `championship_title` | 0x3d7b5f6 | 11 | 0x531b60, 0x135a720, 0x2ffb6c0, 0x2fff2f0, 0x2fffd10, 0x3004c90 … |
@@ -508,9 +508,9 @@ Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN).
 | `std::vector<GTGame::UserData::ChampionshipRankingType>::iterator` | 0x3df9e90 | 2 | 0xb609e0, 0x1653090 |
 | `std::vector<GTGame::UserData::ChampionshipRankingsType>::iterator` | 0x3df9ed1 | 2 | 0xb609e0, 0x1653090 |
 
-## Errores de red
+## Network errors
 
-| Texto | Dirección texto | Referencias | Funciones que lo usan |
+| String | String address | References | Functions using it |
 |---|---|---|---|
 | `Failed to read waveform data (%d-%d(%d))` | 0x41cc7ad | 16 | 0x2d7d390, 0x2d7ec70 |
 | `HTimeout` | 0x41d3172 | 14 | 0x2db4bd0, 0x2db5f00, 0x2db67f0, 0x2db6950, 0x2db6a00, 0x2e5b5b0 … |
@@ -573,7 +573,7 @@ Direcciones con base 0x400000 (la misma convención que los parches de GoldHEN).
 | `Failed to allocate mixer parameter buffer (%zu)` | 0x41c75c4 | 1 | 0x2d0a6d0 |
 | `Failed to add a stream section` | 0x41c7648 | 1 | 0x2d0a6d0 |
 
-## API del servidor 'vegas' (666 tipos encontrados)
+## 'vegas' server API (666 types found)
 
 ```
 vegas::activity::Activity
@@ -1244,13 +1244,13 @@ vegas::user::UsersResponse
 vegas::user::UsersResponseResult
 ```
 
-## Hallazgo: GTGameSystem::UserData::MBatchManagerBehavior (gestor de la partida)
+## Finding: GTGameSystem::UserData::MBatchManagerBehavior (save-data manager)
 
-Tabla de métodos expuestos a los scripts del juego (Adhoc) en 0x4c293e8–0x4c29640 (base 0). Cada entrada: puntero a objeto-símbolo en .bss, puntero al nombre, contador.
+Table of methods exposed to the game scripts (Adhoc) at 0x4c293e8–0x4c29640 (base 0). Each entry: pointer to a symbol object in .bss, pointer to the name, counter.
 
 ClearBuffer, CreateInitialUserData, EnterBatch, Finalize, GetBatchDataTypes, GetEventStatus, GetStatusStr, Initialize, IsBatchEntered, IsBusy, IsDebugSettingEnable, IsDifferentServerData, IsFinished, IsInitialized, IsNewData, IsNoServerHistoryData, IsOffline, IsOnline, IsUseLocalData, IsUseServerData, LeaveBatch
 
-- Los objetos-símbolo (.bss 0x5572fc0–0x5573740) solo se inicializan en 0x1df2a3 (constructor estático); la implementación nativa no está enlazada por puntero directo.
-- La vtable de la clase (0x4c293e0) solo tiene destructor y un thunk: el despacho de métodos se hace por otra vía (pendiente).
-- Texto "LOCALDATAERROR" (0x3def486) referenciado desde una tabla de datos en 0x50f9ae8.
-- Cada inventario de la partida se serializa hacia el servidor con <Clase>::BatchBufferToVegas → vegas::save::UpdateItem: CarColInventoryData, CarDictionaryData, CustomStatusInventoryData, EntitlementInventoryData, EventRecordInventoryData, GarageData, InvitationInventoryData, GiftInventoryData, PaintInventoryData…
+- The symbol objects (.bss 0x5572fc0–0x5573740) are only initialised at 0x1df2a3 (static constructor); the native implementation is not linked by a direct pointer.
+- The class vtable (0x4c293e0) only has a destructor and a thunk: method dispatch goes another way (see TECHNICAL.md).
+- String "LOCALDATAERROR" (0x3def486) referenced from a data table at 0x50f9ae8.
+- Each save-data inventory is serialised to the server with <Clase>::BatchBufferToVegas → vegas::save::UpdateItem: CarColInventoryData, CarDictionaryData, CustomStatusInventoryData, EntitlementInventoryData, EventRecordInventoryData, GarageData, InvitationInventoryData, GiftInventoryData, PaintInventoryData…

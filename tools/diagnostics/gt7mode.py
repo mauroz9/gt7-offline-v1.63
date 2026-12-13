@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-gt7coches.py - Vuelca (solo lectura) la tabla de coches que GT7 tiene en memoria (codigo + nombre interno)
+gt7mode.py - EXPERIMENT: changes the mode of GT7 1.63's save-data manager in memory (ps4debug-NG).
+The change only lives in the game's memory: it is gone when GT7 closes.
 
-Uso:  python3 gt7coches.py IP_DE_LA_PS4
-Resultado: ~/tmp/gt7_coches.bin
-Requisitos: GoldHEN activo, ps4debug-NG cargado (puerto 744) y GT7 abierto en el menu principal.
-No escribe nada en la consola.
+Usage:  python3 gt7mode.py PS4_IP MODE
+        (MODE: 0 = offline, 4 = local data)
+Requirements: GoldHEN running, ps4debug-NG loaded (port 744) and GT7 open at the main menu.
+Writes 4 bytes into the game process memory; touches no files.
 """
 import socket, struct, sys, os
 
@@ -15,12 +16,12 @@ CMD_PROC_LIST = 0xBDAA0001
 CMD_PROC_READ = 0xBDAA0002
 CMD_PROC_MAPS = 0xBDAA0004
 
-# Tamano del segmento de codigo del eboot 1.63 (para reconocer la base del modulo)
+# Size of the 1.63 eboot text segment (used to recognise the module base)
 TEXT_SIZE = 0x4AAABF8
-# Zona .bss con los simbolos de metodos (direcciones relativas al modulo, base 0)
+# .bss area holding the method symbols (module-relative addresses, base 0)
 BSS_LO, BSS_HI = 0x5570000, 0x5578000
 
-# Tabla de metodos de GTGameSystem::UserData::MBatchManagerBehavior (simbolo -> nombre)
+# Method table of GTGameSystem::UserData::MBatchManagerBehavior (symbol -> name)
 METODOS = [(89599856, 'ClearBuffer'), (89599936, 'CreateInitialUserData'), (89600032, 'EnterBatch'),
            (89600112, 'Finalize'), (89600192, 'GetBatchDataTypes'), (89600288, 'GetEventStatus'),
            (89600368, 'GetStatusStr'), (89600448, 'Initialize'), (89600544, 'IsBatchEntered'),
@@ -39,7 +40,7 @@ def recv_exact(s, n):
     while len(buf) < n:
         chunk = s.recv(n - len(buf))
         if not chunk:
-            raise ConnectionError('conexion cerrada por la PS4')
+            raise ConnectionError('connection closed by the PS4')
         buf += chunk
     return buf
 
@@ -51,7 +52,7 @@ def send_cmd(s, cmd, body=b''):
 def check_status(s, what):
     st = struct.unpack('<I', recv_exact(s, 4))[0]
     if st != CMD_SUCCESS:
-        raise RuntimeError('%s fallo con estado 0x%08x' % (what, st))
+        raise RuntimeError('%s failed with status 0x%08x' % (what, st))
 
 
 def proc_list(s):
@@ -87,33 +88,51 @@ def proc_read(s, pid, addr, length):
     return recv_exact(s, length)
 
 
+CMD_PROC_WRITE = 0xBDAA0003
+SINGLETON_PTR = 0x6b828a8
+
+
+def proc_write(s, pid, addr, data):
+    send_cmd(s, CMD_PROC_WRITE, struct.pack('<IQI', pid, addr, len(data)))
+    check_status(s, 'PROC_WRITE (setup)')
+    s.sendall(data)
+    check_status(s, 'PROC_WRITE 0x%x' % addr)
+
+
+def nombre_modo(m):
+    return {0: 'OFFLINE', 4: 'LOCAL DATA'}.get(m, 'SERVER' if m >= 5 else 'intermediate (1-3)' if m > 0 else 'unknown')
+
+
 def main():
-    if len(sys.argv) < 2:
-        print('Uso: python3 gt7coches.py IP')
+    if len(sys.argv) < 3:
+        print('Usage: python3 gt7mode.py PS4_IP MODE [ONLINE 0/1]')
         return
-    s = socket.create_connection((sys.argv[1], 744), timeout=30)
-    pid = base = None
+    nuevo = int(sys.argv[2])
+    s = socket.create_connection((sys.argv[1], 744), timeout=15)
+    pid = None
     for nombre_p, p in [q for q in proc_list(s) if q[0].lower().startswith('eboot')]:
-        for m in proc_maps(s, p):
-            if TEXT_SIZE - 0x10000 <= (m[1] - m[0]) <= TEXT_SIZE + 0x100000:
-                pid, base = p, m[0]
+        maps = proc_maps(s, p)
+        if any(m[0] == 0x400000 and (m[1] - m[0]) >= TEXT_SIZE - 0x10000 for m in maps):
+            pid = p
     if pid is None:
-        print('No encuentro GT7 en marcha.')
+        print('GT7 is not running.')
         return
-    ini, fin = struct.unpack('<QQ', proc_read(s, pid, base + 0x61ac598 - 0x400000, 16))
-    print('Tabla de coches: 0x%x - 0x%x (%d entradas)' % (ini, fin, (fin - ini) // 0x208))
-    if not (0 < fin - ini < 0x2000000):
-        print('Tamano raro; no vuelco nada.')
+    obj = struct.unpack('<Q', proc_read(s, pid, SINGLETON_PTR, 8))[0]
+    raw = proc_read(s, pid, obj, 0x20)
+    # safety check: the object is constructed with (100, 16000)
+    if struct.unpack('<QQ', raw[:16]) != (100, 16000):
+        print('The object does not look as expected; writing nothing.')
         return
-    datos = bytearray()
-    p = ini
-    while p < fin:
-        k = min(0x100000, fin - p)
-        datos += proc_read(s, pid, p, k)
-        p += k
-    with open(os.path.join(SALIDA, 'gt7_coches.bin'), 'wb') as f:
-        f.write(datos)
-    print('Guardado ~/tmp/gt7_coches.bin (%d KB)' % (len(datos) // 1024))
+    antes = struct.unpack('<i', raw[0x14:0x18])[0]
+    print('Current mode: %d (%s)' % (antes, nombre_modo(antes)))
+    if len(sys.argv) > 3:
+        print('Online (+0x11) before: %d' % raw[0x11])
+        proc_write(s, pid, obj + 0x11, bytes([int(sys.argv[3])]))
+        print('Online (+0x11) now: %d' % proc_read(s, pid, obj + 0x11, 1)[0])
+    proc_write(s, pid, obj + 0x14, struct.pack('<i', nuevo))
+    despues = struct.unpack('<i', proc_read(s, pid, obj + 0x14, 4))[0]
+    print('Mode now:     %d (%s)' % (despues, nombre_modo(despues)))
+    print('To undo: python3 gt7mode.py %s %d %d  (or close the game)' % (sys.argv[1], antes, raw[0x11]))
     s.close()
 
 

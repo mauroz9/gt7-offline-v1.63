@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-gt7dns.py - Mini servidor DNS que REENVIA todas las consultas a tu DNS de siempre
-y apunta cada una (hora, quien pregunta, dominio, respuesta y lo que tardo) en ~/tmp/gt7_dns.log.
-No bloquea nada: la PS4 funciona igual que siempre.
+gt7dns.py - Tiny DNS server that FORWARDS every query to your usual DNS
+and logs each one (time, client, domain, answer and latency) to ~/tmp/gt7_dns.log.
+It blocks nothing: the PS4 works exactly as usual.
 
-Uso:  sudo python3 gt7dns.py [DNS_REENVIO]     (por defecto 1.1.1.1; Ctrl+C para parar)
-Luego pon la IP de tu ordenador como DNS de la PS4.
+Usage:  sudo python3 gt7dns.py [UPSTREAM_DNS]     (default 1.1.1.1; Ctrl+C to stop)
+Then set your computer's IP as the PS4's DNS server.
 """
 import socket, struct, time, os, threading
 
@@ -32,7 +32,7 @@ def nombre(pkt, i=12):
 
 
 def ips(resp):
-    # extrae las direcciones A de la respuesta (simple)
+    # extract the A records from the answer (simple)
     out = []
     try:
         qd, an = struct.unpack('>HH', resp[4:8])
@@ -90,13 +90,13 @@ def main():
     srv.bind(ESCUCHA)
     cerrojo = threading.Lock()
     log = open(LOG, 'a')
-    print('DNS de registro escuchando en el puerto 53; reenvia a %s. Ctrl+C para parar.' % DESTINO[0])
+    print('Logging DNS listening on port 53; forwarding to %s. Ctrl+C to stop.' % DESTINO[0])
     try:
         while True:
             datos, cliente = srv.recvfrom(4096)
             threading.Thread(target=atender, args=(srv, datos, cliente, log, cerrojo), daemon=True).start()
     except KeyboardInterrupt:
-        print('\nParado. Registro en %s' % LOG)
+        print('\nStopped. Log at %s' % LOG)
 
 
 if __name__ == '__main__':

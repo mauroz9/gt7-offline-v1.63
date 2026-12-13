@@ -1,4 +1,4 @@
-clase	metodo	enlace	implementacion
+class	method	thunk	implementation
 GTGameSystem12BrandCentral30MBrandSelectionCountryItemInfoE	operator=	0x4644a0	0x433c50
 GTGameSystem12BrandCentral30MBrandSelectionCountryItemInfoE	MBrandSelectionCountryItemInfo	0x463f70	0x434880
 GTGameSystem12BrandCentral19MBrandSelectionInfoE	operator=	0x465150	0x433c50
