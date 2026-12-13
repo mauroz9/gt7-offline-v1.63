@@ -137,3 +137,22 @@ The settings file is `/data/GoldHEN/patches/settings/0x<hash>.txt`, containing `
 - `PROC_MAPS` `0xBDAA0004`: **58-byte** entries (not 64 as its documentation says).
 - There are two `eboot.bin` processes. GT7's is the one with a code segment of about 74.7 MB.
 - **Do not do full memory scans** (about 2.3 GB): they can crash the game.
+
+## Under investigation: nickname (offline user profile)
+
+`gt7/menu/app/profile_setting/events/NameEntryRootEvent.swift`, `onInitialize` (read from memory):
+
+- L17–18: sets up the screen; L33 sets the text field to **disabled**.
+- L21: `RequestUserGetUserProfile()` → on success (L24–28) fills the field with the current nickname.
+- L36: `RequestUserGetExtendedUserInfo()` → on success (L39–56) shows `OPT_NICKNAME_CHANGE_REMAIN_COUNT` with `nickNameChangesLeft`, and **enables the field** only if changes are left (L41–42). The Next and Close buttons are also set up here.
+- Saving goes through `RequestUserUpdateUserProfile` (`vegas::user::UpdateUserProfileRequest.setNickName`).
+
+All three are native methods of `GTGameSystem::Vegas::MVegasBehavior`:
+
+| Method | Implementation |
+|---|---|
+| `RequestUserGetUserProfile` | `0x385d110` |
+| `RequestUserGetExtendedUserInfo` | `0x3859e70` |
+| `RequestUserUpdateUserProfile` | `0x3860c50` |
+
+Offline, both requests fail (`CE-210717`, `0x804101e6`), so the field never gets enabled. A fix needs these three requests answered locally (a small offline profile stored in `/APP_DATA`), similar to what the 1.71 patch does with `offline_profile_%08x.bin`.
