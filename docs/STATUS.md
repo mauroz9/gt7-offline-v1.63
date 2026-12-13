@@ -26,5 +26,5 @@
 - [ ] **Offline profile**.
 - [ ] Daily distance challenge (**workout**).
 - [ ] Gifts, roulette tickets and brand invitations.
-- [ ] Online nickname field in World Circuits: it flickers and does not open the keyboard (you can close it and carry on).
+- [ ] **Nickname** (new save and World Circuits): the field does not open the keyboard. Cause found: `NameEntryRootEvent` uses `VegasUserControl`, which asks the server for the user profile and fails with `CE-210717` (`0x804101e6`, host not found). Fixing it needs an offline user profile (the 1.71 patch has one). For now, press **Close** to skip it.
 - [ ] A "test sarah" debug message that shows up at some point in the campaign.

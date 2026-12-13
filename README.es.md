@@ -19,6 +19,7 @@ Parche para jugar **Gran Turismo 7 versión 1.63 (CUSA24767, Europa)** sin conex
 | **Concesionario de usados**: listas por menú del café (menús 0–9) | ✅ |
 | **Rotación diaria automática y perpetua** (usados y Leyendas, datos reales en un ciclo de 208 semanas) | ✅ |
 | Compra de coches | ✅ |
+| Apodo (perfil de usuario offline) | ❌ se salta con «Cerrar» |
 | Concesionario de **Leyendas** y **Brand Central** | 🟡 preparado, sin probar (se desbloquean más tarde en la campaña) |
 
 Ver la lista completa en [docs/STATUS.md](docs/STATUS.md).

@@ -19,6 +19,7 @@ A patch to play **Gran Turismo 7 version 1.63 (CUSA24767, Europe)** without a co
 | **Used car dealer**: lists per Cafe menu (menus 0–9) | ✅ |
 | **Automatic, perpetual daily rotation** (used cars and Legend Cars, real data on a 208-week cycle) | ✅ |
 | Buying cars | ✅ |
+| Nickname (offline user profile) | ❌ skip it with "Close" |
 | **Legend Cars** and **Brand Central** | 🟡 ready, untested (they unlock later in the campaign) |
 
 See the full list in [docs/STATUS.md](docs/STATUS.md).
