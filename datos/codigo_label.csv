@@ -1,0 +1,556 @@
+code,label,name
+3187,alpine_vgt_lmp_xx,Alpine VGT '17
+3314,audi_vision_gt_17,Audi VGT
+3334,r18_16,R18 '16
+1965,r18_tdi_11,R18 TDI '11
+2179,bugatti_vision_gt_15_lmp,Bugatti VGT (Gr.1)
+3188,srt_tomahawk_vgt_lmp_xx,SRT Tomahawk VGT (Gr.1)
+2180,hyundai_vision_gt_25_lmp,HYUNDAI N 2025 VGT (Gr.1)
+1067,xjr9_race_88,XJR-9 '88
+296,_787b_91,787B '91
+2181,mazda_lm55_vision_gt_14_lmp,LM55 VGT (Gr.1)
+3335,mclaren_vision_gt_17_lmp,McLaren VGT (Gr.1)
+998,sauber_mercedes_c9_89,Sauber Mercedes C9 '89
+2127,gtr_lm_nismo_15,GT-R LM NISMO '15
+954,r92cp_92,R92CP '92
+1646,_908_hdi_fap_peugeot_sport_10,908 HDi FAP '10
+3333,peugeot_l500r_hv_vision_gt_race_17,L750R HYbrid VGT 2017
+3313,_919_hybrid_16,919 Hybrid '16
+3373,_962c_88,962 C '88
+3499,gr010_hybrid_21,GR010 HYBRID '21
+2101,ts030_hybrid_12,TS030 Hybrid '12
+3312,ts050_hybrid_16,TS050 - Hybrid '16
+216,mclaren_f1_gtr_long_97,McLaren F1 GTR Race Car '97
+1510,epson_nsx_08,NSX GT500 '08
+3348,raybrig_nsx_concept_gt_16,NSX CONCEPT-GT '16
+3349,au_toms_rc_f_16,RC F GT500 '16
+1516,petronas_toms_sc430_08,SC430 GT500 '08
+3397,clk_lm_98,CLK-LM '98
+3350,motul_autech_gtr_16,GT-R NISMO GT500 '16
+1466,xanavi_nismo_gtr_08,GT-R GT500 '08
+3185,_4c_gt3m_xx,4C Gr.3
+3394,dbr9_gt1_10,DBR9 GT1 '10
+2131,v12_vantage_gt3_12,V12 Vantage GT3 '12
+2143,r8_lms_15,R8 LMS '15
+3405,r8_lms_evo_19,R8 LMS Evo '19
+1904,m3_gt2_11,M3 GT '11
+3221,m6_gt3_m_power_16,M6 GT3 Sprint Model '16
+3218,m6_gt3_walkenhorst_16,M6 GT3 Endurance Model '16
+1902,z4_gt3_11,Z4 GT3 '11
+2183,corvette_c7_gt3m_xx,Corvette C7 Gr.3
+2190,gt_by_citroen_gt3m_xx,GT by Citroen Race Car (Gr.3)
+3223,viper_gt3_r_15,Viper SRT GT3-R '15
+2158,_458_italia_gt3_13,458 Italia GT3 '13
+1425,ford_gt_06_t,Ford GT LM Spec II Test Car
+1040,ford_gt_lm_sp2_04,Ford GT LM Race Car Spec II
+3436,ford_gt_race_chip_ganassi_18,Ford GT Race Car '18
+2159,mustang_gt_premium_gt3m_xx,Mustang Gr.3
+3502,g70_gt3m_xx,Genesis X GR3
+3235,nsx_gt3m_xx,NSX Gr.3
+2160,genesis_coupe_gt3m_xx,Genesis Gr.3
+2184,f_type_gt3m_xx,F-type Gr.3
+2177,huracan_gt3_15,Huracan GT3 '15
+3340,rc_f_gt3_emil_17,RC F GT3 '17
+3228,rc_f_gt3_proto_16,RC F GT3 prototype '16
+3237,atenza_sedan_gt3m_xx,Atenza Gr.3
+3419,rx_vision_gt3_concept_20,RX-VISION GT3 CONCEPT
+3503,rx_vision_gt3_concept_20_stl,RX-VISION GT3 CONCEPT Stealth Model
+2182,_650s_gt3_15,650S GT3 '15
+1984,mclaren_f1_gtr_lemans_95,McLaren F1 GTR - BMW '95
+3224,mercedes_amg_gt_gt3_16,Mercedes-AMG GT3 '16
+1797,sls_amg_gt3_11,SLS AMG GT3 '11
+2185,lancer_evo_final_gt3m_xx,Lancer Evolution Final Gr.3
+1905,gtr_nismo_gt3_13,GT-R NISMO GT3 '13
+485,penzoil_gtr_99,GT-R GT500 '99
+3493,skyline_super_sillette_84,Skyline Super Silhouette Group 5 '84
+3183,peugeot_vgt_gt3m_xx,PEUGEOT VGT (Gr.3)
+3238,rcz_gt3m_xx,RCZ Gr.3
+3311,_911_rsr_17,911 RSR (991) '17
+2188,rs_01_gt3_15,R.S.01 GT3 '16
+3474,brz_rd_sport_21,BRZ GT300 '21
+2186,wrx_gt3m_xx,WRX Gr.3
+3508,suzuki_vgt_gr3_22,SUZUKI Vision Gran Turismo (Gr.3 Version)
+1470,castrol_toms_supra_97,Supra GT500 '97
+3352,gr_supra_racing_concept_18,GR Supra Racing Concept '18
+2187,toyota_ft1_vgt_gt3m_xx,FT-1 VGT (Gr.3)
+3305,beetle_gt3_17,Beetle Gr.3
+2192,vw3_vgt_gt3m_xx,Volkswagen GTI VGT (Gr.3)
+365,_155_v6ti_dtm_93,155 2.5 V6 TI '93
+2166,_4c_gt4m_xx,4C Gr.4
+2157,v8_vantage_gt4m_xx,V8 Vantage Gr.4
+3298,tt_cup_16,TT Cup '16
+3245,m4_gt4m_xx,M4 Gr.4
+3246,veyron_16_4_gt4m_xx,Veyron Gr.4
+3247,corvette_c7_gt4m_xx,Corvette C7 Gr.4
+3248,gt_by_citroen_gt4m_xx,GT by Citroen Gr.4
+3249,viper_gts_gt4m_xx,Viper Gr.4
+3263,_458_italia_gt4m_xx,458 Italia Gr.4
+2164,mustang_gt_premium_gt4m_xx,Mustang Gr.4
+3501,g70_gt4m_xx,G70 GR4
+3251,nsx_gt4m_xx,NSX Gr.4
+2163,genesis_coupe_gt4m_xx,Genesis Gr.4
+3252,f_type_gt4m_xx,F-type Gr.4
+3253,huracan_lp610_4_gt4m_xx,Huracan Gr.4
+3254,rc_f_gt4m_xx,RC F Gr.4
+3256,atenza_sedan_gt4m_xx,Atenza Gr.4
+3257,_650s_coupe_gt4m_xx,650S Gr.4
+3192,sls_amg_gt4m_xx,SLS AMG Gr.4
+3258,lancer_evo_final_gt4m_xx,Lancer Evolution Final Gr.4
+2161,gtr_gt4m_xx,GT-R Gr.4
+3477,s15_silvia_specr_tc_xx,Silvia spec-R Aero (S15) Touring Car
+3259,rcz_gt4m_xx,RCZ Gr.4
+3310,cayman_gt4_clubsport_16,Cayman GT4 Clubsport '16
+3260,megane_renaultsport_gt4m_xx,Megane Gr.4
+1563,megane_trophy_09,Megane Trophy '11
+3261,wrx_gt4m_xx,WRX Gr.4
+3480,swift_sports_gt4m_xx,Swift Sport Gr.4
+3399,gr_supra_nur_gt4m_xx,GR Supra Race Car '19
+3262,toyota_86_gt4m_xx,86 Gr.4
+3231,scirocco_gt4m_xx,Scirocco Gr.4
+1927,quattro_s1_pikespeak_87,Sport quattro S1 Pikes Peak '87
+3264,focus_st_gtbm_xx,Focus Gr.B Rally Car
+3229,mustang_gt_premium_gtbm_xx,Mustang Gr.B Rally Car
+3239,nsx_gtbm_xx,NSX Gr.B Rally Car
+3234,genesis_coupe_gtbm_xx,Genesis Gr.B Rally Car
+3230,lancer_evo_final_gtbm_xx,Lancer Evolution Final Gr.B Rally Car
+3241,gtr_nismo_gtbm_xx,GT-R Gr.B Rally Car
+105,_205_t16_wrc_ev2_86,205 Turbo 16 Evolution 2 '86
+3242,rcz_gtbm_xx,RCZ Gr.B Rally Car
+3232,wrx_gtbm_xx,WRX Gr.B Rally Car
+3265,toyota_86_gtbm_xx,86 Gr.B Rally Car
+1932,abarth_1500_biposto_bertone_52,1500 Biposto Bertone B.A.T 1 '52
+1973,abarth_500_09,Abarth 500 '09
+3438,abarth_595_ss_70,Abarth 595 SS '70
+3299,_4c_gt3m_road_xx,4C Gr.3 Road Car
+2136,_4c_launch_14,4C '14
+3415,_8c_2900b_touring_berlinetta_38,8C 2900B Touring Berlinetta '38
+1578,_8c_competizione_08,8C Competizione '08
+1933,mito_14_t_sport_09,MiTo '09
+1796,alpine_a110_1600s_68,A110 '72
+3337,alpine_a110_prm_17,A110 '17
+1549,amuse_nismo_380_super_leggera_xx,Amuse NISMO 380RS Super Leggera
+1433,amuse_s2000_gt1_turbo_xx,Amuse S2000 GT1 Turbo
+3343,db11_16,DB11 '16
+3445,db5_64,DB5 '64
+1898,one_77_11,One-77 '11
+2175,v8_vantage_s_15,V8 Vantage S '15
+3309,vulcan_16,Vulcan '16
+1365,r8_07,R8 4.2 '07
+959,tt_coupe_32_03,TT Coupe 3.2 quattro '03
+2169,tts_coupe_14,TTS Coupe '14
+3442,a112_abarth_85,A112 Abarth '85
+3409,mono_16,Mono '16
+3454,bmw_30_csl_71,3.0 CSL '71
+3422,bmw_30_csl_73,3.0 CSL '73
+3389,m3_03,M3 '03
+3453,m3_89,M3 '89
+1399,m3_coupe_07,M3 '07
+3344,m3_sport_evo_89,M3 Sport Evolution '89
+2074,m4_14,M4 '14
+1893,z8_01,Z8 '01
+2049,veyron_16_4_13,Veyron 16.4 '13
+3217,camaro_ss_16,Camaro SS '16
+31,camaro_z28_302_69,Camaro Z28 '69
+3387,camaro_zl1_1le_18,Camaro ZL1 1LE Package '18
+1916,corvette_c7_14,Corvette C7 '14
+3296,corvette_c7_gt3m_road_xx,Corvette C7 Gr.3 Road Car
+3449,corvette_c7_zr1_19,Corvette C7 ZR1 '19
+1542,corvette_convertible_69,Corvette Convertible (C3) '69
+818,corvette_coupe_63,Corvette (C2) '63
+41,corvette_l46_350_69,Corvette Stingray (C3) '69
+1480,corvette_zr1_09,Corvette ZR1 (C6) '09
+942,corvette_zr1_90,Corvette ZR-1 (C4) '89
+3338,chc_67_chevy_nova_xx,CHC 1967 Chevy Nova
+1581,gt_by_citroen_road_xx,GT by Citroen Road Car
+145,copen_activetop_02,Copen '02
+3437,mangsta_69,Mangusta '69
+3505,mangusta_69_cd,Mangusta (Christian Dior)
+3341,pantera_71,Pantera '71
+1027,dmc12_stage2_04,DeLorean S2 '04
+1543,challenger_rt_70,Challenger R/T '70
+2152,charger_srt_hellcat_15,Charger SRT Hellcat '15
+3377,coronet_superbee_383_70,Super Bee '70
+1373,viper_gts_02,Viper GTS '02
+1956,viper_gts_13,Viper GTS '13
+1402,viper_srt10_coupe_06,Viper SRT10 Coupe '06
+2172,ds3_racing_11,DS 3 Racing '11
+3346,eckert_mustang_mach_40_xx,Mach Forty
+1931,_250_gt_berlinetta_swb_61,250 GT Berlinetta passo corto '61
+2017,_288_gto_84,GTO '84
+3443,_308_gtb_78,308 GTB '75
+2018,_365_gtb4_71,365 GTB4 '71
+1504,_458_italia_09,458 Italia '09
+2011,_500_modial_pf_coupe_54,500 Mondial Pinin Farina Coupe '54
+1410,_512bb_76,512 BB '76
+1895,dino_246gt_69,Dino 246 GT '71
+1474,enzo_ferrari_02,Enzo Ferrari '02
+3267,f12_berlinetta_12,F12berlinetta '12
+1409,f40_92,F40 '92
+1378,f430_f1_06,F430 '06
+3362,f50_95,F50 '95
+3469,f8_tributo_19,F8 Tributo '19
+3433,fxx_k_15,FXX K '14
+2162,laferrari_13,LaFerrari '13
+3434,testarossa_91,Testarossa '91
+1527,_500_12_lounge_08,500 1.2 8V Lounge SS '08
+1523,_500_f_68,500 F '68
+3336,f150_svt_raptor_11,F-150 SVT Raptor '11
+3420,focus_rs_18,Focus RS '18
+2145,focus_st_15,Focus ST '15
+1426,ford_gt_06,Ford GT '06
+3402,ford_gt_17,Ford GT '17
+3444,ford_roadster_1932_xx,1932 Ford Roadster Hot Rod
+1935,gt40_mk1_66,GT40 Mark I '66
+3487,mustang_boss_429_69,Mustang Boss 429 '69
+2138,mustang_gt_premium_fastback_15,Mustang GT '15
+3300,mustang_gt_premium_gt3m_road_xx,Mustang Gr.3 Road Car
+1729,mustang_mach1_71,Mustang Mach 1 '71
+3391,shelby_gt350r_16,Shelby GT350R '16
+3500,g70_33t_awd_pp_22,G70 3.3T AWD Prestige Package '22
+3364,datsun_240z_fugu_z_xx,Greddy Fugu Z
+137,beat_91,Beat '91
+3214,civic_r_15,Civic Type R (FK2) '15
+821,civic_r_97,Civic Type R (EK) '97
+1689,civic_r_97_rm,Civic Type R (EK) Touring Car
+204,civic_r_98,Civic Type R (EK) '98
+3467,civic_r_lim_20,Civic Type R Limited Edition (FK8) '20
+3370,fit_hybrid_14,Fit Hybrid '14
+688,integra_r_95,Integra Type R (DC2) '95
+203,integra_r_98,Integra Type R (DC2) '98
+3219,nsx_17,NSX '17
+396,nsx_r_02,NSX Type R '02
+293,nsx_r_92,NSX Type R '92
+514,s2000_99,S2000 '99
+3357,s660_15,S660 '15
+135,s800_66,S800 '66
+2051,genesis_coupe_38_track_13,Genesis Coupe 3.8 '13
+3361,e_type_coupe_62,E-type Coupe '61
+2146,f_type_r_coupe_14,F-type R '14
+3430,willys_mb_45,Willys MB '45
+1907,x_bow_r_12,X-BOW R '12
+3392,aventador_lp_750_4_sv_15,Aventador LP 750-4 SV '15
+1770,aventador_lp700_4_11,Aventador LP 700-4 '11
+1481,countach_25th_88,Countach 25th Anniversary '88
+1484,countach_lp400_74,Countach LP400 '74
+1990,diablo_gt_00,Diablo GT '00
+2171,huracan_lp610_4_15,Huracan LP 610-4 '15
+1582,miura_p400_proto_67,Miura P400 Bertone Prototype '67
+1545,murcielago_lp640_09,Murcielago LP 640 '09
+2147,veneno_14,Veneno '14
+829,delta_hf_integrale_evo_91,Delta HF Integrale Evoluzione '91
+533,stratos_73,Stratos '73
+3227,lc500_17,LC500 '17
+2139,rc_f_14,RC F '14
+3489,a6gcs_spyder_54,A6GCS/53 Spyder '54
+1539,gran_turismo_s_08,GranTurismo S '08
+3306,atenza_sedan_gt3m_road_xx,Atenza Gr.3 Road Car
+2173,atenza_sedan_xd_l_15,Atenza Sedan XD L Package '15
+3383,demio_xd_touring_15,Demio XD Touring '15
+201,roadster_89,Eunos Roadster (NA) '89
+1746,roadster_89_rm,Roadster Touring Car
+2148,roadster_s_15,Roadster S (ND) '15
+3495,rx_vision_15,RX-VISION '15
+1975,rx500_70,RX500 '70
+374,rx7_gtx_90,RX-7 GT-X (FC) '90
+205,rx7_spiritr_a_02,RX-7 Spirit R Type A (FD) '02
+3427,rx8_spirit_r_12,RX-8 Spirit R '12
+2174,_650s_coupe_14,650S '14
+1540,mclaren_f1_94,McLaren F1 '94
+1722,mp4_12c_10,MP4-12C '10
+2170,a45_amg_4m_13,A 45 AMG '13
+3458,mercedes_amg_c63_s_15,Mercedes-AMG C 63 S '15
+3485,mercedes_amg_gt_black_20,Mercedes-AMG GT Black Series '20
+3416,mercedes_amg_gt_r_17,Mercedes-AMG GT R '17
+2149,mercedes_amg_gt_s_14,Mercedes-AMG GT S '15
+1507,sls_amg_10,SLS AMG '10
+387,_300sl_coupe_54,300 SL Coupe '54
+3428,s_baker_tourer_29,S Barker Tourer '29
+1528,slr_mclaren_19wheel_09,SLR McLaren '09
+1370,mini_cooper_s_06,MINI Cooper S '05
+3356,morris_mini_cooper_s_970_65,Mini-Cooper 'S' '65
+3384,gto_tt_91,GTO Twin Turbo '91
+2150,lancer_evo_final_15,Lancer Evolution Final '15
+3301,lancer_evo_final_gtbm_road_xx,Lancer Evolution Final Gr.B Road Car
+301,lancer_evo4_96,Lancer Evolution IV GSR '96
+211,lancer_evo5_gsr_98,Lancer Evolution V GSR '98
+1508,lancer_evo6_tommi_gsr_scp_00,Lancer Evolution VI GSR T.M. SCP '99
+24,_180sx_x_96,180SX Type X '96
+48,fairlady_240zg_71,Fairlady 240ZG (HS30) '71
+1384,fairlady_z_s_07,Fairlady Z Version S (Z33) '07
+1458,fairlady_z_st_08,Fairlady Z (Z34) '08
+3429,fairlady_z432_69,Fairlady Z 432 '69
+2167,gtr_17,GT-R '17
+3345,gtr_nismo_17,GT-R NISMO '17
+837,kpgc10_skyline_gtr_70,Skyline Hard Top 2000GT-R (KPGC10) '70
+773,r32_gtr_v2_94,R32 GT-R V-spec II '94
+489,r33_gtr_v_97,R33 GT-R V-spec '97
+210,r34_gtr_v2_nur_02,R34 GT-R V-spec II Nur '02
+1461,s13_silvia_ks_dia_90,Silvia K's Dia Selection (S13) '90
+919,s13_silvia_qs_88,Silvia Q's (S13) '88
+3513,s14_silvia_ks_s_94,Silvia K's Type S (S14) '94
+1448,s15_silvia_specr_aero_02,SILVIA spec-R Aero (S15) '02
+104,sileighty_xx,Sileighty '98
+3504,z_sport_22,Z Performance '23
+709,z32_300zx_2seat_tt_89,Fairlady Z 300ZX TT 2seater '89
+2050,huayra_13,Huayra '13
+3215,_208_gti_ps_14,208 GTi by Peugeot Sport '14
+2176,rcz_gt_line_15,RCZ GT Line '15
+3303,rcz_gt3m_road_xx,RCZ Gr.3 Road Car
+665,roadrunner_superbird_70,Superbird '70
+1900,xnr_ghia_roadster_60,XNR Ghia Roadster '60
+1985,firebird_transam_78,Firebird Trans Am '78
+3462,pontiac_gto_judge_69,GTO 'The Judge' '69
+3375,_356_a_1500_gs_carrera_56,356 A/1500 GS Carrera '56
+3365,_356_a_1500_gs_carrera_gt_ss_56,356 A/1500 GS GT Carrera Speedster '56
+3431,_911_carrera_rs_92,911 Carrera RS (964) '92
+3439,_911_carrera_rs_96,911 Carrera RS (993) '95
+3404,_911_carrera_rs_cs_95,911 Carrera RS CS (993) '95
+3400,_911_gt1_strassenver_97,911 GT1 Strassenversion '97
+3358,_911_gt3_01,911 GT3 (996) '01
+3359,_911_gt3_08,911 GT3 (997) '09
+3268,_911_gt3_rs_16,911 GT3 RS (991) '16
+3385,_911_turbo_81,911 Turbo (930) '81
+3459,_918_spyder_13,918 Spyder '13
+3393,carrera_gt_04,Carrera GT '04
+3488,cayman_gt4_16,Cayman GT4 '16
+3369,sr3_sl_13,SR3 SL '13
+1431,amemiya_fd3s_rx7_xx,RE Amemiya FD3S RX-7
+173,_5_turbo_80,R5 Turbo '80
+3220,clio_rs_220_edc_trophy_15,Clio R.S. 220 Trophy '15
+3353,clio_rs_220_edc_trophy_16,Clio R.S. 220 Trophy '16
+334,clio_sport_v6_00,Clio V6 24V '00
+1987,megane_renaultsport_11,Megane R.S. Trophy '11
+3426,roadster_shop_rampage_xx,Roadster Shop Rampage
+3398,ctr3_07,CTR3 '07
+315,cobra_67,Cobra 427 '66
+1925,gt350_65,G.T.350 '65
+3354,brz_s_15,BRZ S '15
+3506,brz_s_21,BRZ S '21
+3413,brz_sti_sport_18,BRZ STI Sport '18
+451,impreza_22b_98,Impreza 22B-STi '98
+379,impreza_coupe_wrx_sti6_99,Impreza Coupe WRX Type R STi Ver.VI '99
+3304,wrx_gtbm_road_xx,WRX Gr.B Road Car
+2153,wrx_sti_s_14,WRX STI Type S '14
+779,cappuccino_91,Cappuccino (EA11R) '91
+1385,swift_sports_07,Swift Sport '07
+3456,swift_sports_17,Swift Sport '17
+604,_2000_gt_67,2000GT '67
+2026,aqua_s_11,Aqua S '11
+3471,celica_gt_four_94,Celica GT-Four (ST205) '94
+3401,crown_athlete_g_13,Crown Athlete G '13
+3481,gr_86_rz_21,GR86 RZ '21
+3451,gr_yaris_rz_hp_20,GR Yaris RZ 'High performance' '20
+63,levin_gt_apex_83,Corolla Levin 1600GT APEX (AE86) '83
+207,mr2_gts_97,MR2 GT-S '97
+1537,prius_g_09,Prius G '09
+2144,s_fr_15,S-FR '15
+2178,s_fr_racing_16,S-FR Racing Concept '16
+1044,sports_800_65,Sports 800 '65
+843,supra_30gt_turbo_a_88,Supra 3.0GT Turbo A '88
+3367,supra_rz_19,GR Supra RZ '19
+3418,supra_rz_20,GR Supra RZ '20
+82,supra_rz_97,Supra RZ '97
+3222,toyota_86_grmn_16,86 GRMN '16
+2154,toyota_86_gt_15,86 GT '15
+3295,toyota_86_gt_16,86 GT 'Limited' '16
+810,trueno_gt_apex_83,Sprinter Trueno 1600GT APEX (AE86) '83
+345,trueno_gt_apex_shigeno_00,Sprinter Trueno 1600GT APEX (S.Shigeno Version)
+3368,tundra_trd_pro_19,Tundra TRD Pro '19
+187,tuscan_speed6_00,Tuscan Speed 6 '00
+3403,golf_1_gti_83,Golf I GTI '83
+2141,golf_gti_14,Golf VII GTI '14
+2155,polo_gti_14,Polo GTI '14
+1773,scirocco_r_10,Scirocco R '10
+1671,typ2_t1_sambabus_62,Sambabus Typ 2 '62
+1778,volkswagen_1200_66,Volkswagen 1200 '66
+3423,bruce_levens_ford_gt51_coupe_xx,Wicked Fabrication GT 51
+1645,tz2_1965,GIULIA TZ2 carrozzata da ZAGATO '65
+3457,alpine_a220_68,A220 Race Car '68
+2112,alpine_vision_gt_14,Alpine VGT
+2116,alpine_vision_gt_14_blue,Alpine VGT Race
+2103,astonmartin_vision_gt_14,DP-100 VGT
+3363,db3s_53,DB3S '53
+3351,audi_etron_vision_gt_18,Audi e-tron VGT
+2087,bmw_vision_gt_14,BMW VGT
+3266,i3_15,i3 '15
+3209,m4_14_sc,M4 Safety Car
+2134,bugatti_vision_gt_15,Bugatti VGT
+1069,chaparral_2j_race_70,2J '70
+2107,chaparral_vision_gt_14,Chaparral 2X VGT
+2059,corvette_racer_concept_59,Corvette Stingray Racer Concept '59
+3316,daihatsu_vision_gt_17,COPEN RJ VGT
+3406,charger_srt_hellcat_15_sc,Charger SRT Hellcat Safety Car
+2110,srt_lr_vision_gt_35,SRT Tomahawk GTS-R VGT
+2111,srt_st_vision_gt_35,SRT Tomahawk S VGT
+2108,srt_tr_vision_gt_35,SRT Tomahawk X VGT
+2010,_250_gto_62,250 GTO '62
+1551,_330_p4_67,330 P4 '67
+1565,gt40_mk4_race_67,Mark IV Race Car '67
+3342,f1500t_a_xx,F1500T-A
+2060,pdi_mission_kart_125_xx,Racing Kart 125 Shifter
+2078,x2014_jr_14,Red Bull X2014 Junior
+2077,x2014_std_14,Red Bull X2014 Standard
+3374,x2019_comp_19,Red Bull X2019 Competition
+2156,honda_2_4_xx,2&4 powered by RC213V
+2121,honda_vision_gt_m_14,Honda Sports VGT
+2135,hyundai_vision_gt_25,HYUNDAI N 2025 VGT
+2117,infiniti_vision_gt_14,INFINITI CONCEPT VGT
+3376,d_type_54,D-type '54
+3396,jaguar_vision_gt_coupe_19,Jaguar VGT Coupe
+3479,jaguar_vision_gt_speedster_21,Jaguar VGT Roadster
+3417,jaguar_vision_gt_ultra_20,Jaguar VGT SV
+1553,xj13_66,XJ13 '66
+3414,lamborghini_vision_gt_20,Lambo V12 VGT
+2123,lf_lc_gt_vision_gt_15,LF-LC GT VGT
+2118,mazda_lm55_vision_gt_14,LM55 VGT
+3360,mclaren_p1_gtr_16,McLaren P1 GTR '16
+3315,mclaren_vision_gt_17,McLaren VGT
+3475,mp4_4_88,MP4/4 '88
+3388,_300_sel_68_amg_71,300 SEL 6.8 AMG '71
+3210,mercedes_amg_gt_s_14_sc,Mercedes-AMG GT Safety Car
+2055,mercedes_amg_vision_gt_13,Mercedes-Benz AMG VGT
+2076,mercedes_amg_vision_gt_race_13,Mercedes-Benz AMG VGT Racing Series
+3441,_300sl_w194_52,300 SL (W194) '52
+2109,mini_vision_gt_14,MINI Clubman VGT
+2095,mitsubishi_vision_gt_14,Concept XR-PHEV EVOLUTION VGT
+3225,gtr_17_sc,GT-R Safety Car
+2142,nissan_vision_gt_14_tms2015,NISSAN CONCEPT 2020 VGT
+1536,zonda_r_09,Zonda R '09
+3332,peugeot_l500r_hv_vision_gt_17,L500R HYbrid VGT 2017
+2113,peugeot_vision_gt_14,PEUGEOT VGT
+3452,_917_ll_14,917 LIVING LEGEND
+3410,_917k_70,917K '70
+3478,porsche_vision_gt_coupe_21,Porsche VGT
+3507,porsche_vision_gt_spyder_22,Porsche VGT Spyder
+3446,spyder_550_1500rs_55,Spyder type 550/1500RS '55
+3390,taycan_turbo_s_20,Taycan Turbo S '19
+3407,megane_renaultsport_11_sc,Megane R.S. Trophy Safety Car
+1986,r8_gordini_rally_66,R8 Gordini '66
+3216,rs_01_16,R.S.01 '16
+1926,cobra_coupe_64,Cobra Daytona Coupe '64
+3339,falken_turn14_brz_17,BRZ Drift Car '17
+2099,subaru_vision_gt_14,VIZIV GT VGT
+3297,wrx_sti_man_tt_16,WRX STI Isle of Man '16
+3372,dallara_sf19_honda_19,SF19 Super Formula / Honda '19
+3371,dallara_sf19_toyota_19,SF19 Super Formula / Toyota '19
+808,escudo_pikespeak_98,V6 Escudo Pikes Peak Special spec.98
+3476,suzuki_vision_gt_21,Suzuki Vision Gran Turismo
+1896,tesla_model_s_sig_perf_12,Model S Signature Performance '12
+3408,crown_athlete_g_13_sc,Crown Athlete G Safety Car
+2080,ft_1_14,FT-1
+2106,toyota_vision_gt_14,FT-1 VGT
+3511,id_r_19,ID.R '19
+2124,vw1_vision_gt_15,GTI Supersport VGT
+2098,vw3_vision_gt_14,GTI Roadster VGT
+2122,zagato_vision_gt_15,IsoRivolta Zagato VGT
+3473,chiron_16,Chiron '16
+3486,challenger_srt_demon_18,Challenger SRT Demon '18
+3512,roadster_nra_22,Roadster NR-A (ND) '22
+3411,giulia_gta_20,Giulia GTAm '20
+3483,m2_comp_18,M2 Competition '18
+3510,ferrari_vision_gt_22,Ferrari Vision Gran Turismo
+543,xj220_gt_road_92,XJ220 '92
+3421,merak_ss_80,Merak SS '80
+3450,gtr_nismo_gt3_18,GT-R NISMO GT3 '18
+836,kpgc110_skyline_gtr_73,Skyline 2000GT-R (KPGC110) '73
+3466,sierra_cosworth_rs500_87,Sierra RS 500 Cosworth '87
+761,delta_hf_integrale_wrc_92,Lancia Delta HF Integrale Rally Car '92
+3494,alphard_el_4wd_18,Alphard Executive Lounge '18
+3432,impreza_wrx_sti_04,Impreza Sedan WRX STi '04
+1506,gallardo_lp560_4_08,Gallardo LP 560-4 '08
+3464,corvette_c1_58,Corvette (C1) '58
+1544,_430_scuderia_07,430 Scuderia '07
+3447,vantage_18,Vantage '18
+1541,tts_coupe_09,TTS Coupe '09
+3482,v40_t5_rdesign_13,V40 T5 R-Design '13
+3470,_812_superfast_19,812 Superfast '17
+102,r31_skyline_gtsr_87,Skyline GTS-R (R31) '87
+36,chevelle_ss_454_ls6_70,Chevelle SS 454 Sport Coupé '70
+3490,_904_carrera_gts_64,Carrera GTS (904) '64
+2119,idg_exeneo_vision_gt_14,Italdesign VGT Street Mode
+2120,idg_exeneo_vision_gt_14_off,Italdesign VGT Off-road Mode
+3412,r8_v10_plus_16,R8 Coupé V10 plus '16
+1562,lfa_10,LFA '10
+799,lancer_evo8_mr_gsr_04,Lancer Evolution VIII MR GSR '04
+3424,lancer_evo9_mr_gsr_06,Lancer Evolution IX MR GSR '06
+3468,rgt_42_16,RGT 4.2 '16
+3496,car_color_sample_01,?
+3497,car_color_sample_02,?
+3498,car_color_sample_03,?
+3514,ds_21_pallas_70,DS 21 Pallas '70
+3509,_911_carrera_rs_73,911 Carrera RS (901) '73
+78,s14_ks_aero_96,Silvia K's Aero (S14) '96
+3515,gr010_hybrid_21_ovs22,GR010 HYBRID (Olympic Esports Series) '21
+781,celica_wrc_95,Celica GT-FOUR Rally Car (ST205) '95
+3517,x2019_comp_19_25anv,Red Bull X2019 25th Anniversary
+3518,corvette_c8_stingray_20,Corvette C8 Stingray '20
+3519,_959_87,959 '87
+3520,nismo400r_95,400R '95
+931,lancer_evo3_gsr_95,Lancer Evolution III GSR '95
+3521,mazda3_x_burgundy_19,Mazda3 '19
+3522,gac_maverick_71_xx,Maverick
+3523,rs_5_dtm_19,RS 5 Turbo DTM '19
+3524,r32_gtr_nismo_90,GT-R NISMO (R32) '90
+3525,ra_272_65,RA272 '65
+3526,rcr_civic_xx,Civic
+3529,dallara_sf23_toyota_23,SF23 Super Formula / Toyota '23
+3528,dallara_sf23_honda_23,SF23 Super Formula / Honda '23
+3530,giulia_sprint_gt_67,Giulia Sprint GT Veloce '67
+3531,mercedes_amg_gt3_evo_19,GT3 '20
+575,_190e_evo2_91,190 E 2.5-16 Evolution II '91
+3532,valkyrie_21,Valkyrie '21
+3533,mc20_22,MC20 '20
+3534,ambulance_himedic_21,Ambulance Himedic '21
+3535,gr_corolla_morizo_22,GR Corolla MORIZO Edition '22
+3536,civic_r_22,Civic Type R (FL5) '22
+3537,mazda3_gt4m_xx,MAZDA3 Gr.4
+3538,charger_rt_426_hemi_68,Charger R/T 426 Hemi '68
+3539,_911_gt3_rs_22,911 GT3 RS (992) '22
+3540,tesla_model_3_perf_23,Model 3 Performance '23
+3541,bvlgari_vision_gt_23,BVLGARI Aluminium VGT
+3542,skoda_vision_gt_23,SKODA Vision Gran Turismo
+3543,genesis_gr1_vision_gt_24,Genesis X Gran Berlinetta VGT Concept
+3544,genesis_gr1_r_vision_gt_24,Genesis X Gran Racer Vision Gran Turismo Concept
+3545,jimny_xc_18,Jimny XC '18
+3546,afeela_26,AFEELA Prototype 2024
+3547,_4_gtl_85,R4 GTL '85
+116,gt_one_race_99,GT-One (TS020) '99
+3548,urus_18,Urus '18
+140,castrol_nsx_00,NSX GT500 '00
+37,civic_sir2_93,Civic SiR-II (EG) '93
+3549,_240_se_estate_93,240 SE Estate '93
+3550,impreza_wrc_98,Impreza Rally Car '98
+3551,m3_97,M3 '97
+3553,gtr_t_24,GT-R Premium edition T-spec '24
+3554,hiace_van_dx_16,Hiace Van DX '16
+3555,escort_rs_cosworth_92,Escort RS Cosworth '92
+3556,unimog_411_62,Unimog Type 411 '62
+3557,w196r_monopost_55,W 196 R '55
+3558,_911_turbo_s_20,911 Turbo S (992) '20
+3559,jimny_sierra_jc_18,Jimny Sierra JC '18
+3560,mission_x_23,Mission X '23
+3561,ioniq_5_n_24,IONIQ 5 N '24
+3562,f3500_a_xx,F3500-A
+3563,civic_si_extra_87,Civic Si Extra (EF) '87
+3564,_205_gti_88,205 GTI '88
+3565,c_hr_s_18,C-HR S '18
+655,z4_30i_03,Z4 3.0i '03
+3566,cx30_x_s_21,CX-30 X Smart Edition '21
+3567,kangoo_01,Kangoo 1.4 '01
+3568,qashqai_tekna_190_e_22,Qashqai Tekna 190 2wd e-Power '22
+3569,nismo_r34_gtr_z_05,R34 GT-R Z-tune '05
+3570,corvette_z06_c5_01,Corvette Z06 (C5) '01
+3571,carry_kc_12,Carry KC '12
+3572,crv_ehev_ex_b_21,CR-V e:HEV EX Black Edition '21
+3573,bx_19_trs_87,BX 19 TRS '87
+3574,_2008_allure_21,SUV 2008 Allure '21
+3576,n_one_rs_22,N-ONE RS '22
+729,avantime_30_v6_bvm6_02,Avantime 3.0 V6 24V '02
+3577,opel_corsa_gse_vision_gt_25,Corsa GSE Vision Gran Turismo
+3578,msr_roadster_12r_25,MAZDA SPIRIT RACING ROADSTER 12R '25
+3579,afeela_1_s_25,AFEELA 1 '26
+3581,corvette_cx_25,Corvette CX Concept '25
+3582,corvette_cx_r_vision_gt_25,Corvette CX.R Vision Gran Turismo Concept
+3583,rav4_adventure_20,RAV4 Adventure '20
+3584,land_cruiser_fj40v_74,Land Cruiser FJ40V '74
+3585,elantra_n_25,ELANTRA N '23

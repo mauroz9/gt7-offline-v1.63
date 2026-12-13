@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  GT7 1.63 Offline (CUSA24767, Europa) - parche para el Game Patch de GoldHEN
+  Proyecto: https://github.com/mauroz9/gt7-offline-v1.63
+  Requiere ademas las listas de concesionarios en /APP_DATA (ver docs/GUIA_INSTALACION.md).
+  Direcciones con base 0x400000 (eboot.bin de la version 01.63).
+-->
+<Patch>
+    <TitleID>
+        <ID>CUSA24767</ID>
+    </TitleID>
+    <Metadata Title="Gran Turismo 7" Name="Offline mode 1.63" Note="Juego sin conexion con guardado local, concesionarios con rotacion diaria automatica y arranque rapido. Ver README del proyecto." Author="mauroz9" PatchVer="1.0" AppVer="01.63" AppElf="eboot.bin">
+        <PatchList>
+            <!-- ===================== SESION Y MODO LOCAL ===================== -->
+            <!-- IsOffline (impl. 0x38667f0): original 'push rbp; mov rbp,rsp; call ...' -> devuelve falso -->
+            <Line Type="bytes" Address="0x038667f0" Value="31c0c3" />
+            <!-- IsUseLocalData (impl. 0x3866870) -> devuelve verdadero -->
+            <Line Type="bytes" Address="0x03866870" Value="b001c3" />
+            <!-- IsUseServerData (impl. 0x3866890) -> devuelve falso -->
+            <Line Type="bytes" Address="0x03866890" Value="31c0c3" />
+            <!-- IsOnline del gestor de partida (impl. 0x3866950) -> devuelve verdadero -->
+            <Line Type="bytes" Address="0x03866950" Value="b001c3" />
+            <!-- PlayerStatus::MSystemBehavior::IsOnline (0x3b96430) -> verdadero: quita el aviso "modo sin conexion" del menu. Original: 554889e54157 -->
+            <Line Type="bytes" Address="0x03b96430" Value="b001c3" />
+            <!-- MLoginUser::isOnline (0x2f771d0, usado por LoginUtil.isOnline del script) -> verdadero. Original: 554889e54156 -->
+            <Line Type="bytes" Address="0x02f771d0" Value="b001c3" />
+            <!-- ===================== GUARDADO LOCAL ===================== -->
+            <!-- GUARDADO: en la rama offline del arranque del gestor, modo 4 (datos locales) en vez de -1. Original: ffffffff -->
+            <Line Type="bytes" Address="0x01a5d4b6" Value="04000000" />
+            <!-- GUARDADO: el hilo del gestor sigue funcionando aunque no haya conexion (jne -> jmp en 0x1a5ef49). Original: 75 -->
+            <Line Type="bytes" Address="0x01a5ef49" Value="eb" />
+            <!-- GUARDADO: meter los registros en la cola aunque +0x11 (conectado) sea 0 (0x1a573c3). Original: 7446 -->
+            <Line Type="bytes" Address="0x01a573c3" Value="9090" />
+            <!-- GUARDADO: crear el registro de cambios aunque no este conectado (0x1a572e6). Original: 7406 -->
+            <Line Type="bytes" Address="0x01a572e6" Value="9090" />
+            <!-- GUARDADO: segunda comprobacion del registro sin exigir conectado (0x1a576d9). Original: 7473 -->
+            <Line Type="bytes" Address="0x01a576d9" Value="9090" />
+            <!-- GUARDADO: el hilo del gestor ignora la peticion de "reiniciar" (+0x18) que lo paraba y ponia el modo a 0 (0x1a5efc4 je -> jmp). Original: 74 -->
+            <Line Type="bytes" Address="0x01a5efc4" Value="eb" />
+            <!-- GUARDADO: la peticion de "reiniciar el sistema de guardado" (0x1a57990) no hace nada (ret), asi el hilo no se detiene. Original: 55 -->
+            <Line Type="bytes" Address="0x01a57990" Value="c3" />
+            <!-- ===================== ARRANQUE RAPIDO ===================== -->
+            <!-- ARRANQUE RAPIDO: sceNetResolverStartNtoa (stub 0x3d46e90) falla al instante con "host no encontrado" (0x804101e6): el juego no espera a servidores. Original: ff25a2317f01 -->
+            <Line Type="bytes" Address="0x03d46e90" Value="b8e6014180c3" />
+            <!-- ARRANQUE RAPIDO: sceHttpSendRequest (stub 0x3d46910) falla al instante (libhttp resuelve nombres por su cuenta). Original: ff2562347f01 -->
+            <Line Type="bytes" Address="0x03d46910" Value="b8e6014180c3" />
+            <!-- ARRANQUE RAPIDO: sceNpCheckNpAvailabilityA (stub 0x3d470f0) responde al instante "sin sesion PSN" (0x80550006). Original: ff2572307f01 -->
+            <Line Type="bytes" Address="0x03d470f0" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpAuthGetAuthorizationCodeA (stub 0x3d47000) responde al instante "sin sesion PSN" (0x80550006). Original: ff25ea307f01 -->
+            <Line Type="bytes" Address="0x03d47000" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpAuthGetAuthorizationCodeV3 (stub 0x3d47010) responde al instante "sin sesion PSN" (0x80550006). Original: ff25e2307f01 -->
+            <Line Type="bytes" Address="0x03d47010" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpAuthGetIdTokenA (stub 0x3d47020) responde al instante "sin sesion PSN" (0x80550006). Original: ff25da307f01 -->
+            <Line Type="bytes" Address="0x03d47020" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpAuthGetIdTokenV3 (stub 0x3d47030) responde al instante "sin sesion PSN" (0x80550006). Original: ff25d2307f01 -->
+            <Line Type="bytes" Address="0x03d47030" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpAuthPollAsync (stub 0x3d47040) responde al instante "sin sesion PSN" (0x80550006). Original: ff25ca307f01 -->
+            <Line Type="bytes" Address="0x03d47040" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpPollAsync (stub 0x3d47270) responde al instante "sin sesion PSN" (0x80550006). Original: ff25b22f7f01 -->
+            <Line Type="bytes" Address="0x03d47270" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpCheckPlus (stub 0x3d47110) responde al instante "sin sesion PSN" (0x80550006). Original: ff2562307f01 -->
+            <Line Type="bytes" Address="0x03d47110" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpWebApiSendRequest2 (stub 0x3d48850) responde al instante "sin sesion PSN" (0x80550006). Original: ff25c2247f01 -->
+            <Line Type="bytes" Address="0x03d48850" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpWebApi2SendRequest (stub 0x3d48bb0) responde al instante "sin sesion PSN" (0x80550006). Original: ff2512237f01 -->
+            <Line Type="bytes" Address="0x03d48bb0" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNetCtlGetNatInfo (stub 0x3d46f70) (comprobacion NAT por STUN) responde al instante con error. Original: ff2532317f01 -->
+            <Line Type="bytes" Address="0x03d46f70" Value="b804414180c3" />
+            <!-- ARRANQUE RAPIDO: sceNpSessionSignalingActivateUser (stub 0x3d48cb0) (senalizacion P2P, usa STUN) responde al instante "sin sesion PSN". Original: ff2592227f01 -->
+            <Line Type="bytes" Address="0x03d48cb0" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpWebApiSendMultipartRequest2 (stub 0x3d48840) responde al instante "sin sesion PSN". Original: ff25ca247f01 -->
+            <Line Type="bytes" Address="0x03d48840" Value="b806005580c3" />
+            <!-- ARRANQUE RAPIDO: sceNpGetState (stub 0x3d471d0) responde al instante "sesion PSN cerrada" (estado 1): el juego no espera a que PSN termine de conectar. Original: ff2502307f01 -->
+            <Line Type="bytes" Address="0x03d471d0" Value="c7060100000031c0c3" />
+            <!-- ===================== CONCESIONARIOS ===================== -->
+            <!-- Concesionario de usados (0x395b1e7): no pedir la lista al servidor, usar la lista local del juego. Original: e8a494f8ff -->
+            <Line Type="bytes" Address="0x0395b1e7" Value="31c0909090" />
+            <!-- Concesionarios de Leyendas y Brand Central (peticion suelta, 0x395b0bd): lista local en vez de servidor. Original: 4531ed -->
+            <Line Type="bytes" Address="0x0395b0bd" Value="41b501" />
+            <!-- Concesionario (lista multiple, 0x3953e29): lista local en vez de servidor. Original: e86208f9ff -->
+            <Line Type="bytes" Address="0x03953e29" Value="31c0909090" />
+            <!-- shop_info local en vez de servidor (0x3954573). Original: 31d2 -->
+            <Line Type="bytes" Address="0x03954573" Value="b201" />
+            <!-- Ruta lista generica -> /APP_DATA/<tienda>_19700101.json. Original: 63617273686f702f25732f31393730303130312e6a736f6e00 -->
+            <Line Type="bytes" Address="0x04692290" Value="2f4150505f444154412f25735f31393730303130312e6a736f6e00" />
+            <!-- Ruta lista con nombre -> /APP_DATA/<tienda>_<nombre>.json (BeforeMB601, CC_n). Original: 63617273686f702f25732f25732e6a736f6e00 -->
+            <Line Type="bytes" Address="0x046922b0" Value="2f4150505f444154412f25735f25732e6a736f6e00" />
+            <!-- ===================== ROTACION DIARIA PERPETUA ===================== -->
+            <!-- ROTACION DIARIA: ruta con fecha -> /APP_DATA/<tienda>_AAAAMMDD.json (usados y shop_info, con Leyendas y Brand Central). Original: 25732f25346425303264253032642e6a736f6e00 -->
+            <Line Type="bytes" Address="0x046922d0" Value="2f4150505f444154412f25735f25346425303264253032642e6a736f6e00" />
+            <!-- ROTACION DIARIA: cueva (0x4eab000) que usa la ruta con fecha cuando la lista local no tiene nombre o es CC_20 o mayor (menu 10+) -->
+            <Line Type="bytes" Address="0x04eab000" Value="85d274364c8b59184d85db742d4883792010731c668179084343751480790a5f750e4983fb057208771080790b32730a49837e2010e9e395d7fee9e995d7fe" />
+            <!-- ROTACION DIARIA: el generador de rutas (0x3c24616) pasa por la cueva. Original: 741049837e2010 -->
+            <Line Type="bytes" Address="0x03c24616" Value="e9e56928019090" />
+            <!-- ROTACION PERPETUA: cueva (0x4eab060) que convierte la fecha de hoy en un dia de un ciclo de 1456 dias (208 semanas: 2022-12-16 a 2026-12-10, datos reales), asi la tienda rota sola para siempre -->
+            <Line Type="bytes" Address="0x04eab060" Value="89f82d1a89250005c071000031d2b9b0050000f7f18dba1a892500e9106b5cfe" />
+            <!-- ROTACION PERPETUA: el calculo de la fecha (0x3c2464d) pasa por la cueva. Original: e83ed584ff -->
+            <Line Type="bytes" Address="0x03c2464d" Value="e80e6a2801" />
+        </PatchList>
+    </Metadata>
+</Patch>
